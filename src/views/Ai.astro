@@ -32,19 +32,28 @@ const card = a.example.card;
     <p class="record__note">{card.note}</p>
   </figure>
 </section>
-<div class="wrap prose">
-  <section>
-    <h2><Rich text={a.steps.title} /></h2>
-    <ol class="steps">{a.steps.items.map((x) => <li><Rich text={x} /></li>)}</ol>
-  </section>
-  <section>
-    <h2><Rich text={a.result.title} /></h2>
-    <p><Rich text={a.result.body} /></p>
-  </section>
-  <section>
-    <h2><Rich text={a.teams.title} /></h2>
+<section class="wrap band" aria-labelledby="steps-title">
+  <h2 id="steps-title"><Rich text={a.steps.title} /></h2>
+  <ol class="trio trio--steps">{a.steps.items.map((x) => <li><h3><Rich text={x.title} /></h3><p><Rich text={x.body} /></p></li>)}</ol>
+</section>
+<section class="wrap band" aria-labelledby="areas-title">
+  <h2 id="areas-title"><Rich text={a.areas.title} /></h2>
+  <dl class="pairs">{a.areas.items.map((x) => <div><dt>{x.title}</dt><dd><Rich text={x.body} /></dd></div>)}</dl>
+</section>
+<section class="wrap band" aria-labelledby="tools-title">
+  <h2 id="tools-title"><Rich text={a.tools.title} /></h2>
+  <dl class="pairs">{a.tools.items.map((x) => <div><dt>{x.title}</dt><dd><Rich text={x.body} /></dd></div>)}</dl>
+</section>
+<div class="wrap band halves">
+  <section aria-labelledby="teams-title">
+    <h2 id="teams-title"><Rich text={a.teams.title} /></h2>
     <p><Rich text={a.teams.body} /></p>
     <p><MailLink lang={lang} topic="training" placement="ai_training">{a.mailTraining}</MailLink></p>
   </section>
+  <section aria-labelledby="writing-title">
+    <h2 id="writing-title"><Rich text={a.writing.title} /></h2>
+    <ul class="reading">{a.writing.items.map((x) => <li><Rich text={x} /></li>)}</ul>
+  </section>
 </div>
+<div class="wrap company"><p><Rich text={a.company} /></p></div>
 <CompactContact lang={lang} topic="ai" label={a.mailAi} note={a.privacy} placement="ai_contact" />

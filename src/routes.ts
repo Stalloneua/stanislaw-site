@@ -23,19 +23,19 @@ export const absolute = (path: string) => new URL(path, site.url).href;
 export const seo: Record<PageKey, Record<Locale, { title: string; description: string }>> = {
   home: {
     uk: {
-      title: 'Станіслав Бучацький — експерт з авторинку та AI',
+      title: 'Станіслав Бучацький — експерт із впровадження AI в автобізнесі',
       description:
-        'Найцитованіший експерт авторинку в Україні, засновник Інституту досліджень авторинку. Моя історія, дослідження ринку, консультації для автобізнесу та AI.',
+        'Проєктую програмні продукти, автоматизації та AI-агентів. Співвласник LATWO, засновник Інституту досліджень авторинку. Проєкти, моя історія, медіа.',
     },
     pl: {
-      title: 'Stanisław Buczacki — ukraiński rynek motoryzacyjny',
+      title: 'Stanisław Buczacki — wdrożenia AI w branży motoryzacyjnej',
       description:
-        'Najczęściej cytowany ekspert rynku motoryzacyjnego w Ukrainie, założyciel Instytutu Badań Rynku Motoryzacyjnego. Moja historia, analizy, doradztwo i AI.',
+        'Projektuję oprogramowanie, automatyzacje i agentów AI. Współwłaściciel LATWO, założyciel Ukraińskiego Instytutu Badań Rynku Motoryzacyjnego.',
     },
     en: {
-      title: 'Stanislav Buchatskyi — Ukraine Car Market Expert',
+      title: 'Stanislav Buchatskyi — AI Expert for the Automotive Business',
       description:
-        'Ukraine’s most cited car market expert and founder of the Automotive Market Research Institute. My story, market research, advisory work and AI products.',
+        'I design software, automations and AI agents for companies. Co-owner of LATWO and founder of Ukraine’s No. 1 automotive analytics centre.',
     },
   },
   stock: {
@@ -57,36 +57,36 @@ export const seo: Record<PageKey, Record<Locale, { title: string; description: s
   },
   ai: {
     uk: {
-      title: 'AI та CRM для автодилерів — Станіслав Бучацький',
+      title: 'Впровадження AI в автобізнесі — Станіслав Бучацький',
       description:
-        'Як знайти загублені заявки, перевірити обіцянки менеджерів і вибрати першу автоматизацію. Приклад для імпортера й навчання Dobrokar.',
+        'Від аудиту процесів до AI-агентів, інтеграцій і власного програмного продукту. Як я працюю, де AI корисний автобізнесу і які моделі для чого беру.',
     },
     pl: {
-      title: 'AI i CRM dla dealerów samochodowych — Stanisław Buczacki',
+      title: 'Wdrożenia AI w branży motoryzacyjnej — Stanisław Buczacki',
       description:
-        'Sprawdź, gdzie giną zapytania klientów i jak przetestować automatyzację sprzedaży. Analiza CRM i warsztaty AI dla dealerów.',
+        'Od audytu procesów po agentów AI, integracje i własne oprogramowanie. Jak pracuję, gdzie AI pomaga dealerom i importerom, jakich modeli używam.',
     },
     en: {
-      title: 'AI and CRM for Car Dealers — Stanislav Buchatskyi',
+      title: 'AI in the Automotive Business — Stanislav Buchatskyi',
       description:
-        'Trace missed follow-ups, test CRM automation and train your sales team. Explore a vehicle import example and a dealer workshop.',
+        'From process audits to AI agents, integrations and custom software. How I work, where AI helps dealers and importers, and which models I use.',
     },
   },
   press: {
     uk: {
-      title: 'Станіслав Бучацький — спікер та експерт для медіа',
+      title: 'Станіслав Бучацький — спікер про AI та авторинок',
       description:
-        'Запросіть експерта з авторинку на ефір або конференцію. Біографія, теми виступів, записи, публікації й прямий контакт.',
+        'Запросіть експерта з AI й авторинку на ефір або конференцію. Біографія, теми виступів, записи, публікації й прямий контакт.',
     },
     pl: {
-      title: 'Stanisław Buczacki — ekspert motoryzacyjny dla mediów',
+      title: 'Stanisław Buczacki — ekspert AI i motoryzacji dla mediów',
       description:
-        'Komentarze o rynku aut w Ukrainie, wystąpienia i warsztaty. Biogram dla redakcji, nagrania, publikacje i kontakt.',
+        'Komentarze o AI w firmach i rynku aut w Ukrainie, wystąpienia i warsztaty. Biogram dla redakcji, nagrania, publikacje i kontakt.',
     },
     en: {
-      title: 'Stanislav Buchatskyi — Automotive Speaker and Media Contact',
+      title: 'Stanislav Buchatskyi — Speaker on AI and the Car Market',
       description:
-        'Request an interview or a talk on Ukraine’s vehicle market, imports or AI in dealerships. Find a speaker bio, recordings and published work.',
+        'Request an interview or a talk on AI in business, Ukraine’s vehicle market or imports. Find a speaker bio, recordings and published work.',
     },
   },
 };

@@ -12,7 +12,7 @@ interface Props { lang: Locale }
 const { lang } = Astro.props;
 const c = content[lang];
 const p = c.press;
-const [first, rest] = [p.list.items.slice(0, 4), p.list.items.slice(4)];
+const [first, rest] = [p.list.items.slice(0, 5), p.list.items.slice(5)];
 const lists = [{ items: first, more: false }, { items: rest, more: true }];
 // The name stays on one line on wide screens.
 const [before, after] = p.title.split(c.name);

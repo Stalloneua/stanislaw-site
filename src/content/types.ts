@@ -1,18 +1,23 @@
 import type { SourceKey } from '../sources.ts';
 
-export type MailTopic = 'general' | 'stock' | 'market' | 'ai' | 'training' | 'press';
+export type MailTopic = 'general' | 'stock' | 'ai' | 'training' | 'press';
 
 /** Texts may contain source links written as [[key|link text]]. */
 export type Rich = string;
 
-export interface Service {
-  key: 'stock' | 'market' | 'ai';
+export interface Entry {
   title: string;
   body: Rich;
-  result: Rich;
-  mail: string;
-  /** Label of the link to the page about sales reviews. */
-  more?: string;
+}
+
+/** File names in src/assets/people/. */
+export type Face = 'artisiuk' | 'baranowicz' | 'drzewiecki' | 'dubrovskyi' | 'dutko' | 'hlushko' | 'janczak' | 'munoz' | 'umanets';
+
+export interface Person {
+  name: string;
+  role: string;
+  photo?: Face;
+  quote: string;
 }
 
 export interface CaseNote {
@@ -24,7 +29,7 @@ export interface CaseNote {
 
 export interface Content {
   name: string;
-  nav: { about: string; cases: string; expertise: string; press: string; write: string };
+  nav: { ai: string; projects: string; about: string; cases: string; press: string; write: string };
   ui: {
     menu: string;
     language: string;
@@ -45,18 +50,24 @@ export interface Content {
     role: string;
     lede: string;
     contact: string;
-    story: string;
+    work: string;
     head: Rich;
     portraitAlt: string;
+    ai: { title: string; lede: string; items: Entry[]; more: string };
+    built: {
+      title: string;
+      newsroom: { title: string; body: string[]; link: string; stepsLabel: string; steps: string[] };
+      items: (Entry & { where: string })[];
+    };
     about: {
       title: string;
       lede: string;
-      chapters: { year: string; title: string; body: Rich }[];
+      chapters: (Entry & { year: string })[];
       photoAlt: string;
       photoCaption: string;
+      stageAlt: string;
+      stageCaption: string;
     };
-    cases: { title: string; items: CaseNote[] };
-    example: { title: string; body: Rich[]; link: string; base: string; extra: string; figureAlt: string };
     media: {
       title: string;
       figures: { value: string; label: string }[];
@@ -65,10 +76,15 @@ export interface Content {
       mail: string;
       photoAlt: string;
     };
-    expertise: { title: string; items: Service[]; startTitle: string; start: string };
-    offwork: { title: string; body: Rich[] };
+    /** The first six are always visible, the rest open on click. */
+    people: { title: string; note: Rich; more: string; items: Person[] };
+    cases: {
+      title: string;
+      items: CaseNote[];
+      tool: { title: string; body: string; link: string; base: string; extra: string; figureAlt: string };
+    };
+    offwork: { title: string; items: Entry[] };
     contactBlock: { title: string; body: string; mail: string };
-    data: Rich;
   };
   stock: {
     title: string;
@@ -109,13 +125,15 @@ export interface Content {
         note: string;
       };
     };
-    steps: { title: string; items: string[] };
-    result: { title: string; body: string };
+    steps: { title: string; items: Entry[] };
+    areas: { title: string; items: Entry[] };
+    tools: { title: string; items: Entry[] };
     teams: { title: string; body: Rich };
+    writing: { title: string; items: Rich[] };
+    company: Rich;
     mailAi: string;
     mailTraining: string;
     privacy: string;
-    serviceName: string;
   };
   press: {
     title: string;

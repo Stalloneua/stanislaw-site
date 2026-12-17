@@ -6,9 +6,10 @@ const { lang, page } = Astro.props;
 const c = content[lang];
 const home = page === 'home' ? '' : paths.home[lang];
 const links = [
+  { href: paths.ai[lang], label: c.nav.ai, current: page === 'ai' },
+  { href: `${home}#projects`, label: c.nav.projects },
   { href: `${home}#about`, label: c.nav.about },
   { href: `${home}#cases`, label: c.nav.cases },
-  { href: `${home}#expertise`, label: c.nav.expertise },
   { href: paths.press[lang], label: c.nav.press, current: page === 'press' },
 ];
 ---

@@ -16,8 +16,8 @@ for (const [lang, c] of Object.entries(content)) {
   const covers = {
     home: [c.name, c.home.role],
     stock: [c.stock.title, example[lang]],
-    ai: [c.home.expertise.items.find((s) => s.key === 'ai').title, c.name],
-    press: [c.name, c.press.topics.items[0].split(/(?<=[.?])\s/)[0]],
+    ai: [c.ai.title, c.name],
+    press: [c.press.title, c.home.role],
   };
   for (const [key, [title, line]] of Object.entries(covers)) {
     await page.evaluate(([title, line]) => {

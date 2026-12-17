@@ -34,7 +34,17 @@ function person(lang: Locale, image: string) {
       { '@type': 'CollegeOrUniversity', name: 'Lviv Polytechnic National University' },
       { '@type': 'CollegeOrUniversity', name: 'WSEI University, Lublin' },
     ],
-    knowsAbout: ['Ukrainian car market', 'Vehicle imports', 'Car dealer inventory', 'AI in automotive sales'],
+    knowsAbout: [
+      'AI implementation',
+      'Business process automation',
+      'Process audit',
+      'Custom software development',
+      'AI agents',
+      'Systems integration',
+      'Ukrainian car market',
+      'Vehicle imports',
+      'Classic cars',
+    ],
     knowsLanguage: ['uk', 'pl', 'en'],
   };
 }
@@ -66,18 +76,6 @@ export function jsonLd(page: PageKey, lang: Locale, image: string): Record<strin
       image: absolute(`/og/stock-${lang}.jpg`),
       citation: [sources.rotation, sources.a24],
     };
-  if (page === 'ai')
-    return {
-      ...base,
-      '@type': 'WebPage',
-      mainEntity: {
-        '@type': 'Service',
-        '@id': `${url}#service`,
-        name: c.ai.serviceName,
-        description: c.ai.result.body,
-        provider: me,
-        url,
-      },
-    };
+  if (page === 'ai') return { ...base, '@type': 'WebPage', author: me, about: ['AI implementation', 'Automotive industry'].map((name) => ({ '@type': 'Thing', name })) };
   return { ...base, '@type': 'WebPage', about: me, mainEntity: me };
 }

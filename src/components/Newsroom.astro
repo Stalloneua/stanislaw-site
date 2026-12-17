@@ -1,0 +1,21 @@
+---
+// The featured project: what the newsroom does on its own, step by step.
+import Rich from './Rich.astro';
+import { content } from '../content/index.ts';
+import type { Locale } from '../routes.ts';
+import { sources } from '../sources.ts';
+interface Props { lang: Locale }
+const n = content[Astro.props.lang].home.built.newsroom;
+---
+<article class="newsroom" aria-labelledby="newsroom-title">
+  <div class="wrap grid">
+    <div class="newsroom__text">
+      <h3 id="newsroom-title"><Rich text={n.title} /></h3>
+      {n.body.map((p) => <p><Rich text={p} /></p>)}
+      <p><a class="btn btn--light" href={sources.newsroom} rel="noopener" data-event="source_open" data-source="newsroom">{n.link}</a></p>
+    </div>
+    <ol class="route" aria-label={n.stepsLabel}>
+      {n.steps.map((s) => <li><Rich text={s} /></li>)}
+    </ol>
+  </div>
+</article>

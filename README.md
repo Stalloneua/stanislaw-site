@@ -1,6 +1,7 @@
 # stanislaw.latwo.eu
 
-Personal site of Stanislav Buchatskyi: the story, research, media work and ways to work together.
+Personal site of Stanislav Buchatskyi, an AI implementation expert with a focus on the car business:
+what he does with AI, what he has built, his story, research and media work.
 Astro, static output, no runtime dependencies. Ukrainian, Polish and English.
 
 | Page | Ukrainian | Polish | English |
@@ -28,9 +29,11 @@ npm test         # calculator rules and the built pages; run after the build
 - `src/lib/calculator.ts` – the inventory formula and number parsing.
 - `src/lib/jsonld.ts` – structured data.
 - `public/og/` – social covers. Redraw them with `scripts/covers.mjs` after changing names or titles.
-- `archive/` – texts, logos and testimonials of the previous version. Not part of the build.
+- `src/assets/people/` – portraits for the testimonials; the quotes are in the content files and must stay word for word.
+- `archive/` – texts, logos and photos of the previous version. Not part of the build.
 
-This is a personal site. LATWO is one of the projects in the story, not the owner of the site.
+This is a personal site. It shows expertise in the first person through projects and method.
+Offers, packages and prices belong on latwo.eu; here LATWO appears as a company he co-owns.
 
 ## Analytics
 

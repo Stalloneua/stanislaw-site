@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import type { Person } from '../content/types.ts';
+import Rich from './Rich.astro';
+interface Props { person: Person }
+const { person } = Astro.props;
+const faces = import.meta.glob<{ default: ImageMetadata }>('../assets/people/*.jpg', { eager: true });
+const face = person.photo && faces[`../assets/people/${person.photo}.jpg`].default;
+---
+<figure class="quote">
+  <blockquote><p><Rich text={person.quote} /></p></blockquote>
+  <figcaption>
+    {face && <Image src={face} alt="" width={56} height={56} densities={[1, 1.75]} format="webp" quality={85} />}
+    <span><strong>{person.name}</strong> {person.role}</span>
+  </figcaption>
+</figure>

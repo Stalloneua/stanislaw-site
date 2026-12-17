@@ -1,11 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/photos/portrait.jpg';
+import stage from '../assets/photos/stage-2021.jpg';
 import talk from '../assets/photos/talk-chart.jpg';
 import zaporozhets from '../assets/photos/zaporozhets.jpg';
 import ContactLines from '../components/ContactLines.astro';
 import Lot from '../components/Lot.astro';
 import MailLink from '../components/MailLink.astro';
+import Newsroom from '../components/Newsroom.astro';
+import Quote from '../components/Quote.astro';
 import Rich from '../components/Rich.astro';
 import { content } from '../content/index.ts';
 import { paths, type Locale } from '../routes.ts';
@@ -13,6 +16,12 @@ interface Props { lang: Locale }
 const { lang } = Astro.props;
 const c = content[lang];
 const h = c.home;
+const chapters = h.about.chapters;
+const photos: Record<string, { src: ImageMetadata; alt: string; caption: string }> = {
+  '2016–2017': { src: zaporozhets, alt: h.about.photoAlt, caption: h.about.photoCaption },
+  '2021': { src: stage, alt: h.about.stageAlt, caption: h.about.stageCaption },
+};
+const quotes = [h.people.items.slice(0, 6), h.people.items.slice(6)];
 ---
 <section class="hero wrap">
   <Image class="hero__photo" src={portrait} alt={h.portraitAlt} widths={[240, 480, 720, 853]} sizes="(min-width: 60rem) 30rem, 8rem" loading="eager" fetchpriority="high" format="webp" quality={82} />
@@ -21,10 +30,37 @@ const h = c.home;
     <p class="hero__lede"><Rich text={h.lede} /></p>
     <p class="hero__head"><Rich text={h.head} /></p>
     <p class="actions">
-      <a class="btn" href="#contact">{h.contact}</a>
-      <a class="btn btn--ghost" href="#about">{h.story}</a>
+      <a class="btn" href="#projects">{h.work}</a>
+      <a class="btn btn--ghost" href="#contact">{h.contact}</a>
     </p>
   </div>
+</section>
+
+<section class="expertise" id="expertise" aria-labelledby="expertise-title">
+  <div class="wrap">
+    <h2 id="expertise-title"><Rich text={h.ai.title} /></h2>
+    <p class="lede"><Rich text={h.ai.lede} /></p>
+    <ul class="trio">
+      {h.ai.items.map((x) => <li><h3><Rich text={x.title} /></h3><p><Rich text={x.body} /></p></li>)}
+    </ul>
+    <p class="more"><a href={paths.ai[lang]} data-event="example_open" data-destination="ai" data-placement="home_expertise">{h.ai.more}</a></p>
+  </div>
+</section>
+
+<section class="built" id="projects" aria-labelledby="projects-title">
+  <div class="wrap"><h2 id="projects-title"><Rich text={h.built.title} /></h2></div>
+  <Newsroom lang={lang} />
+  <ul class="wrap works-list">
+    {h.built.items.map((x) => (
+      <li class="project">
+        <div>
+          <h3><Rich text={x.title} /></h3>
+          <p class="project__where"><Rich text={x.where} /></p>
+        </div>
+        <p class="project__body"><Rich text={x.body} /></p>
+      </li>
+    ))}
+  </ul>
 </section>
 
 <section class="story" id="about" aria-labelledby="about-title">
@@ -33,17 +69,17 @@ const h = c.home;
       <h2 id="about-title"><Rich text={h.about.title} /></h2>
       <p class="lede"><Rich text={h.about.lede} /></p>
     </header>
-    <ol class="chapters" id="projects">
-      {h.about.chapters.map((ch, i) => (
-        <li class="chapter" id={i === h.about.chapters.length - 1 ? 'latwo' : undefined}>
+    <ol class="chapters">
+      {chapters.map((ch, i) => (
+        <li class="chapter" id={i === chapters.length - 1 ? 'latwo' : undefined}>
           <p class="chapter__year">{ch.year}</p>
           <div class="chapter__text">
             <h3><Rich text={ch.title} /></h3>
             <p><Rich text={ch.body} /></p>
-            {i === 1 && (
+            {photos[ch.year] && (
               <figure>
-                <Image src={zaporozhets} alt={h.about.photoAlt} widths={[400, 640, 800]} sizes="(min-width: 60rem) 40rem, 92vw" format="webp" quality={80} />
-                <figcaption>{h.about.photoCaption}</figcaption>
+                <Image src={photos[ch.year].src} alt={photos[ch.year].alt} widths={[400, 640, 800]} sizes="(min-width: 60rem) 40rem, 92vw" format="webp" quality={80} />
+                <figcaption>{photos[ch.year].caption}</figcaption>
               </figure>
             )}
           </div>
@@ -54,7 +90,6 @@ const h = c.home;
 </section>
 
 <section class="media wrap" id="media" aria-labelledby="media-title">
-  <span id="testimonials"></span>
   <h2 id="media-title"><Rich text={h.media.title} /></h2>
   <div class="media__grid">
     <Image class="media__photo" src={talk} alt={h.media.photoAlt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 60rem) 42rem, 92vw" format="webp" quality={78} />
@@ -71,6 +106,16 @@ const h = c.home;
   </div>
 </section>
 
+<section class="people wrap" id="testimonials" aria-labelledby="people-title">
+  <h2 id="people-title"><Rich text={h.people.title} /></h2>
+  <p class="people__note"><Rich text={h.people.note} /></p>
+  <div class="quotes">{quotes[0].map((x) => <Quote person={x} />)}</div>
+  <details>
+    <summary>{h.people.more}</summary>
+    <div class="quotes">{quotes[1].map((x) => <Quote person={x} />)}</div>
+  </details>
+</section>
+
 <section class="cases wrap" id="cases" aria-labelledby="cases-title">
   <h2 id="cases-title"><Rich text={h.cases.title} /></h2>
   <div class="notes">
@@ -82,45 +127,21 @@ const h = c.home;
       </article>
     ))}
   </div>
-</section>
-
-<section class="example" aria-labelledby="example-title">
-  <div class="wrap grid">
-    <div class="example__text">
-      <h2 id="example-title"><Rich text={h.example.title} /></h2>
-      {h.example.body.map((p) => <p><Rich text={p} /></p>)}
-      <p><a class="btn btn--light" href={paths.stock[lang]} data-event="example_open" data-destination="stock" data-placement="home_example">{h.example.link}</a></p>
+  <div class="tool grid">
+    <div>
+      <h3><Rich text={h.cases.tool.title} /></h3>
+      <p><Rich text={h.cases.tool.body} /></p>
+      <p><a class="btn btn--ghost" href={paths.stock[lang]} data-event="example_open" data-destination="stock" data-placement="home_cases">{h.cases.tool.link}</a></p>
     </div>
-    <Lot label={h.example.figureAlt} base={h.example.base} extra={h.example.extra} />
+    <Lot label={h.cases.tool.figureAlt} base={h.cases.tool.base} extra={h.cases.tool.extra} />
   </div>
 </section>
 
-<section class="services wrap" id="expertise" aria-labelledby="expertise-title">
-  <h2 id="expertise-title"><Rich text={h.expertise.title} /></h2>
-  <ol>
-    {h.expertise.items.map((s) => (
-      <li class="service" id={`service-${s.key}`}>
-        <h3><Rich text={s.title} /></h3>
-        <div>
-          <p><Rich text={s.body} /></p>
-          <p><Rich text={s.result} /></p>
-          <p class="service__links">
-            <MailLink lang={lang} topic={s.key} placement="home_services">{s.mail}</MailLink>
-            {s.more && <a href={paths.ai[lang]} data-event="example_open" data-destination="ai" data-placement="home_services">{s.more}</a>}
-          </p>
-        </div>
-      </li>
-    ))}
-  </ol>
-  <div class="service service--start">
-    <h3><Rich text={h.expertise.startTitle} /></h3>
-    <p><Rich text={h.expertise.start} /></p>
+<section class="offwork" aria-labelledby="offwork-title">
+  <div class="wrap">
+    <h2 id="offwork-title"><Rich text={h.offwork.title} /></h2>
+    <ul>{h.offwork.items.map((x) => <li><h3><Rich text={x.title} /></h3><p><Rich text={x.body} /></p></li>)}</ul>
   </div>
-</section>
-
-<section class="offwork wrap" aria-labelledby="offwork-title">
-  <h2 id="offwork-title"><Rich text={h.offwork.title} /></h2>
-  <div>{h.offwork.body.map((p) => <p><Rich text={p} /></p>)}</div>
 </section>
 
 <section class="contact" id="contact" aria-labelledby="contact-title">

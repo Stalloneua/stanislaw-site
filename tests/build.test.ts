@@ -63,8 +63,16 @@ test('the sitemap lists all pages', () => {
 });
 test('languages have the same structure and only known sources', () => {
   const shape = (v: unknown): unknown => Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, shape(x)])) : typeof v;
-  const strip = (l: (typeof locales)[number]) => ({ ...content[l], home: { ...content[l].home, expertise: content[l].home.expertise.items.length } });
-  assert.deepEqual(shape(strip('pl')), shape(strip('uk')));
-  assert.deepEqual(shape(strip('en')), shape(strip('uk')));
+  for (const l of ['pl', 'en'] as const) assert.deepEqual(shape(content[l]), shape(content.uk));
+  for (const l of locales) assert.equal(new Set(content[l].home.people.items.map((p) => p.photo ?? p.name)).size, 11, `${l} people`);
   for (const l of locales) for (const [, key] of JSON.stringify(content[l]).matchAll(/\[\[(\w+)\|/g)) assert.ok(key in sources, key);
+});
+
+test('testimonials keep the authors’ own words', () => {
+  const words = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  for (const lang of locales) {
+    const originals = JSON.parse(readFileSync(new URL(`../archive/2026-12-biography/${lang}.json`, import.meta.url), 'utf8')).testimonials.items;
+    for (const p of content[lang].home.people.items)
+      assert.ok(originals.some((o: { name: string; quote: string }) => o.name === p.name && words(o.quote).includes(words(p.quote))), `${lang}: ${p.name}`);
+  }
 });
