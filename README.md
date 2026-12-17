@@ -30,5 +30,6 @@ npm run build    # output in dist/
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/deploy-pages.yml`: it builds the site and publishes `dist/` to GitHub Pages.
-The custom domain comes from `public/CNAME`. In the repository settings, Pages → Source must be "GitHub Actions".
+Cloudflare Pages, project `stanislaw-site` in the account that holds the `latwo.eu` zone. Every push to `main` is built
+(`npm run build`, output `dist/`) and published automatically; other branches get a preview address.
+Node version: `.node-version`. Response headers: `public/_headers`.
