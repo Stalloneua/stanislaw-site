@@ -2,7 +2,7 @@
 // Leave email empty to hide the email link and the contact form.
 export const site = {
   url: 'https://stanislaw.latwo.eu',
-  email: '',
+  email: 's.buczacki@gmail.com',
   phone: '+380981980898',
   phoneFormatted: '+38 098 198 08 98',
   socials: [
