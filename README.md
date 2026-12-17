@@ -1,32 +1,34 @@
-# Stanislaw Landing Page
+# stanislaw.latwo.eu
 
-Static site ready for GitHub Pages deployment.
+Personal site of Stanislav Buchatskyi. Static site built with [Astro](https://astro.build), three language versions:
 
-## Local preview
+| URL | Language |
+| --- | --- |
+| `/` | Ukrainian |
+| `/en/` | English |
+| `/pl/` | Polish |
 
-Open `index.html` directly, or run a local static server.
+Old links with `?lang=en` / `?lang=pl` are redirected to `/en/` and `/pl/`.
 
-## Deploy to GitHub Pages
+## Editing content
 
-1. Push this repository to GitHub.
-2. In GitHub, open `Settings` -> `Pages`.
-3. In `Build and deployment`, set `Source` to `GitHub Actions`.
-4. Push any new commit to `main` (or your default branch).
-5. Wait for workflow **Deploy static site to GitHub Pages** to finish.
+- All texts: `src/content/uk.json`, `en.json`, `pl.json` (same structure in each file).
+- Phone, email, social links: `src/site.ts`. The email link is shown only when `email` is filled in.
+- SEO title/description per language and small interface words: `src/i18n.ts`.
+- Photos: `src/assets/photos/`, company logos: `src/assets/logos/`, testimonial photos: `src/assets/avatars/`.
+  Images are resized and converted to WebP at build time.
+- Page layout: `src/components/Page.astro`, styles: `src/styles/global.css`
+  (design decisions are recorded at the top of that file).
 
-Your site will be published at:
+## Local run
 
-- `https://<your-github-username>.github.io/<repo-name>/`
+```bash
+npm ci
+npm run dev      # http://localhost:4321
+npm run build    # output in dist/
+```
 
-## Optional custom domain
+## Deploy
 
-If you want your own domain:
-
-1. Add a `CNAME` file in the repository root with your domain (for example: `example.com`).
-2. Configure DNS records at your domain provider.
-3. In `Settings` -> `Pages`, set your custom domain.
-
-## SEO note
-
-The current `index.html` contains canonical/Open Graph URLs for `https://stanislaw.latwo.eu/`.
-If you publish to another domain, update those URLs in `index.html` to match your final domain.
+Every push to `main` runs `.github/workflows/deploy-pages.yml`: it builds the site and publishes `dist/` to GitHub Pages.
+The custom domain comes from `public/CNAME`. In the repository settings, Pages → Source must be "GitHub Actions".

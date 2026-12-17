@@ -1,0 +1,553 @@
+{
+  "nav": {
+    "about": "O mnie",
+    "expertise": "Ekspertyza",
+    "projects": "Projekty",
+    "education": "Edukacja",
+    "skills": "Umiejętności",
+    "caseStudies": "Case Studies",
+    "civic": "Działalność obywatelska",
+    "media": "Media",
+    "testimonials": "Rekomendacje",
+    "latwo": "LATWO",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "tagline": "Ekspert & Konsultant",
+    "title": "Stanisław Buczacki",
+    "subtitle": "Lider strategiczny. Architekt AI. Ekspert rynku motoryzacyjnego.",
+    "description": "Założyciel Instytutu Badań Rynku Motoryzacyjnego (AMRI) i Współzałożyciel agencji LATWO. Zbudowałem od zera nr 1 centrum analityczne rynku motoryzacyjnego na Ukrainie. 3 produkty programowe od zera. 200+ wzmianek w mediach. 10+ lat w branży motoryzacyjnej, tworzeniu oprogramowania, produktach AI, legislacji i partnerstwach międzynarodowych.",
+    "cta": "Skontaktuj się",
+    "cta_secondary": "Dowiedz się więcej",
+    "follow": "Obserwuj",
+    "badge": "lat doświadczenia"
+  },
+  "stats": {
+    "mentions": "wzmianek w mediach",
+    "media": "partnerów medialnych",
+    "experience": "lat doświadczenia",
+    "markets": "rynki: UA, PL, CEE"
+  },
+  "about": {
+    "sectionTag": "Biografia",
+    "title": "O mnie",
+    "p1": "Moja podróż to historia o tym, jak pasja do samochodów i wiara w siłę danych mogą zmienić całą branżę. Wszystko zaczęło się w 2014 roku od aktywizmu obywatelskiego i walki o cywilizowany rynek samochodów używanych na Ukrainie.",
+    "p2": "W latach 2016–2017 stałem się jednym z inicjatorów projektu \"Mikołaj Zaporożec\" — medialnego fenomenu z milionami wyświetleń, który bezpośrednio doprowadził do zmian legislacyjnych. Następnie założyłem organizację obywatelską \"Dostępne Auto\" (2017–2020), która kontynuowała walkę o liberalizację importu i otworzyła Ukraińcom dostęp do jakościowych samochodów z zagranicy.",
+    "p3": "W 2020 roku założyłem Instytut Badań Rynku Motoryzacyjnego (AMRI) — podniosłem projekt od zera, od idei i koncepcji do najbardziej znanego centrum analitycznego rynku motoryzacyjnego na Ukrainie. AMRI stał się nr 1 źródłem analityki dla tysięcy firm, organów rządowych i 120+ mediów. W 2025 roku zostałem Współzałożycielem LATWO — agencji konsultingowej AI nowej generacji.",
+    "p4": "Dziś łączę głęboką wiedzę branżową z praktycznym doświadczeniem w tworzeniu produktów SaaS i wdrażaniu AI. Dzięki aktywnemu networkingowi posiadam szerokie kontakty zawodowe na Ukrainie i za granicą — od dealerów samochodowych po międzynarodowe firmy analityczne. Moją misją jest pomaganie przedsiębiorcom w budowaniu systemowego biznesu i pewnym patrzeniu w przyszłość.",
+    "timeline_title": "Kluczowe momenty",
+    "hobbies_title": "Hobby",
+    "hobbies": [
+      "Samochody retro",
+      "Genealogia"
+    ]
+  },
+  "timeline": [
+    {
+      "year": "2009-2014",
+      "text": "Stopień architekta, Politechnika Lwowska"
+    },
+    {
+      "year": "2014",
+      "text": "Rozpoczęcie aktywizmu obywatelskiego. Kampanie za dostępny rynek motoryzacyjny"
+    },
+    {
+      "year": "2016",
+      "text": "Pierwsze zmiany legislacyjne — liberalizacja importu samochodów"
+    },
+    {
+      "year": "2017",
+      "text": "Projekt \"Mikołaj Zaporożec\" — miliony wyświetleń, zmiany legislacyjne. Dołączenie do West Auto Hub"
+    },
+    {
+      "year": "2018",
+      "text": "Kolejne zmiany legislacyjne. Organizacja \"Dostępne Auto\". Konsultant ds. marketingu i PR w WAH"
+    },
+    {
+      "year": "2019",
+      "text": "Główny analityk biznesowy West Auto Hub. Zarządzanie NGO na UCU"
+    },
+    {
+      "year": "2020",
+      "text": "Założenie AMRI. Import pierwszego samochodu jako wartości historycznej na Ukrainie"
+    },
+    {
+      "year": "2021",
+      "text": "Pierwsza konferencja offline dla dealerów samochodów używanych"
+    },
+    {
+      "year": "2022",
+      "text": "Publikacje w Forbes Ukraine, WardsAuto. Partnerstwo z IBRM Samar"
+    },
+    {
+      "year": "2023",
+      "text": "Senior BA w Dilizy.ai. MSc Zarządzanie Strategiczne, WSEI Lublin"
+    },
+    {
+      "year": "2024",
+      "text": "Założenie Staretro — firmy samochodów retro"
+    },
+    {
+      "year": "2025",
+      "text": "CEO Dilizy.ai (do marca 2026). Współzałożyciel LATWO"
+    },
+    {
+      "year": "2026",
+      "text": "Zakończenie współpracy z Dilizy. Fokus na LATWO i AMRI"
+    }
+  ],
+  "expertise": {
+    "sectionTag": "Obszary",
+    "title": "Obszary ekspertyzy",
+    "subtitle": "Jak mogę pomóc Twojemu biznesowi",
+    "items": [
+      {
+        "icon": "chart",
+        "title": "Analityka & Big Data",
+        "desc": "Głębokie analizy trendów rynkowych, monitoring cen i konkurencji. Tableau, Market Modeling, infrastruktura Big Data."
+      },
+      {
+        "icon": "briefcase",
+        "title": "Konsulting strategiczny",
+        "desc": "Tworzenie modeli biznesowych od zera, planowanie strategiczne, rynki UA/PL. Pełny cykl od odkrycia potrzeb do skalowania."
+      },
+      {
+        "icon": "robot",
+        "title": "AI & Automatyzacja",
+        "desc": "LLM Orchestration, AI Agents, Prompt Engineering. Automatyzacja CX, konsulting AI. Trzy etapy transformacji: Diagnostyka → Strategia AI → Wdrożenie."
+      },
+      {
+        "icon": "code",
+        "title": "Produkt & SaaS",
+        "desc": "Agile/Scrum, PWA, Microservices, ERP/CRM, DMS/SMS. Dilizy.ai — ekosystem SaaS motoryzacyjny z pełnym cyklem rozwoju."
+      },
+      {
+        "icon": "megaphone",
+        "title": "Działalność publiczna",
+        "desc": "Wystąpienia na konferencjach AUTO.RIA, auto-campach. Komentarze na żywo: Radio NV, 1+1, ICTV, Kijów24, Suspilne, Maraton Narodowy. Autorskie blogi dla Forbes, WardsAuto, Wired, Avtotsentr i in."
+      },
+      {
+        "icon": "globe",
+        "title": "Partnerstwa międzynarodowe",
+        "desc": "Partnerstwa z IBRM Samar (Polska), Cebia (Czechy), Lectura, Auto1, BCA. Szkolenia AI dla Exleasingcar. Budowanie sieci partnerów strategicznych w UE."
+      }
+    ]
+  },
+  "projects": {
+    "sectionTag": "Doświadczenie",
+    "title": "Doświadczenie i projekty",
+    "subtitle": "Firmy i inicjatywy, w których pracowałem",
+    "items": [
+      {
+        "name": "Dilizy.ai",
+        "role": "Senior BA → Product Owner → CEO",
+        "period": "maj 2023 — marzec 2026",
+        "desc": "Pierwsza na Ukrainie platforma AI dla branży motoryzacyjnej. Ekosystem z DMS, SMS, PWA, modułami BigData. Strategiczny rozwój i skalowanie na rynkach Polski i CEE.",
+        "link": "https://dilizy.ai",
+        "logo": "dilizy"
+      },
+      {
+        "name": "AMRI (Instytut Badań Rynku Motoryzacyjnego)",
+        "role": "Założyciel i CEO",
+        "period": "2020 — teraz",
+        "desc": "Zbudowane od zera — od idei i koncepcji do nr 1 centrum analitycznego rynku motoryzacyjnego na Ukrainie. Najbardziej znane źródło danych dla organów rządowych, partnerów międzynarodowych, dealerów i 120+ mediów.",
+        "link": "https://eauto.org.ua",
+        "logo": "amri"
+      },
+      {
+        "name": "LATWO",
+        "role": "Współzałożyciel",
+        "period": "2025 — teraz",
+        "desc": "Agencja konsultingowa AI. Pomagamy przedsiębiorcom przejść od chaosu do systemu — budować przewidywalne, skalowalne biznesy z AI i automatyzacją.",
+        "link": "https://latwo.eu",
+        "logo": "latwo"
+      },
+      {
+        "name": "West Auto Hub",
+        "role": "Główny analityk biznesowy / Konsultant ds. marketingu i PR",
+        "period": "2017 — 2024",
+        "desc": "Wielozadaniowa rola: wdrażałem analitykę, budowałem marketing od zera, występowałem w filmach i tworzyłem treści. Opracowałem oprogramowanie do certyfikacji od zera, pracowałem nad systemem Webex24. Budowa dashboardów zarządczych i kampanii performance.",
+        "link": "https://wah.ua",
+        "logo": "wah"
+      },
+      {
+        "name": "Staretro",
+        "role": "Założyciel",
+        "period": "2024 — teraz",
+        "desc": "Firma samochodów retro. W 2020 roku zaimportował pierwszy samochód jako wartość historyczną na Ukrainie — to stało się punktem wyjścia do budowy biznesu wokół samochodów retro.",
+        "link": "https://staretro.com",
+        "logo": "staretro"
+      },
+      {
+        "name": "IBRM Samar (Polska)",
+        "role": "Partner / Ekspert na rynku ukraińskim",
+        "period": "2022 — 2023",
+        "desc": "Analityka i ekspertyza rynku motoryzacyjnego Ukrainy dla polskich i międzynarodowych klientów. Wspólne badania rynków CEE.",
+        "link": "https://samar.pl",
+        "logo": "samar"
+      },
+      {
+        "name": "Cebia (Czechy)",
+        "role": "Doradca strategiczny",
+        "period": "2021 — 2023",
+        "desc": "Adaptacja produktu Cebia na rynek ukraiński: analiza lokalnej specyfiki, źródeł danych, otoczenia konkurencyjnego. Rekomendacje strategiczne, poszukiwanie partnerów i możliwości uruchomienia i skalowania.",
+        "link": "https://cebia.cz",
+        "logo": "cebia"
+      },
+      {
+        "name": "Lectura (Niemcy)",
+        "role": "Doradca strategiczny / Konsultant medialny",
+        "period": "2021 — 2023",
+        "desc": "Doradztwo strategiczne w zakresie adaptacji platformy Lectura na rynki CEE. Konsulting medialny, pozycjonowanie i komunikacja na styku automotive data i rynków międzynarodowych.",
+        "link": "https://lectura.de",
+        "logo": "lectura"
+      }
+    ]
+  },
+  "education": {
+    "sectionTag": "Edukacja",
+    "title": "Edukacja",
+    "subtitle": "Edukacja formalna i rozwój zawodowy",
+    "items": [
+      {
+        "period": "2023 — 2025",
+        "degree": "MSc Zarządzanie Strategiczne",
+        "school": "WSEI, Lublin",
+        "details": "Program magisterski z zarządzania strategicznego"
+      },
+      {
+        "period": "2019 — 2021",
+        "degree": "Zarządzanie NGO",
+        "school": "Ukraiński Uniwersytet Katolicki (UCU)",
+        "details": "Studia nad zarządzaniem organizacjami publicznymi"
+      },
+      {
+        "period": "2009 — 2014",
+        "degree": "Magister architektury",
+        "school": "Politechnika Lwowska",
+        "details": "Stopień specjalisty i magistra architektury"
+      }
+    ]
+  },
+  "skills": {
+    "sectionTag": "Kompetencje",
+    "title": "Umiejętności",
+    "subtitle": "Kompetencje techniczne, analityczne i zarządcze",
+    "categories": [
+      {
+        "name": "AI",
+        "items": [
+          "LLM Orchestration",
+          "AI Agents",
+          "Prompt Engineering",
+          "BPA Manus",
+          "Vibe Coding"
+        ]
+      },
+      {
+        "name": "Analityka",
+        "items": [
+          "Tableau",
+          "Big Data",
+          "Market Modeling",
+          "Data Analysis"
+        ]
+      },
+      {
+        "name": "Produkt",
+        "items": [
+          "Agile/Scrum",
+          "PWA",
+          "Microservices",
+          "ERP/CRM",
+          "DMS/SMS"
+        ]
+      },
+      {
+        "name": "Strategia",
+        "items": [
+          "Modele biznesowe",
+          "Rynki UA/PL",
+          "Partnerstwa strategiczne",
+          "Strategia GTM"
+        ]
+      },
+      {
+        "name": "Media",
+        "items": [
+          "Przemawianie publiczne",
+          "Wywiady wideo",
+          "Blogi autorskie",
+          "Konferencje"
+        ]
+      },
+      {
+        "name": "Języki",
+        "items": [
+          "Ukraiński (ojczysty)",
+          "Polski (biegle)",
+          "Angielski (B2)"
+        ]
+      }
+    ]
+  },
+  "caseStudies": {
+    "sectionTag": "Case Studies",
+    "title": "Case Studies",
+    "subtitle": "Rzeczywiste projekty i wyniki",
+    "items": [
+      {
+        "name": "Dilizy.ai — Ekosystem SaaS Motoryzacyjny",
+        "role": "Senior BA → Product Owner → CEO",
+        "period": "maj 2023 — marzec 2026",
+        "results": [
+          "Zaprojektował i uruchomił ekosystem: DMS (dealerzy), SMS (serwisy), PWA, moduł BigData",
+          "Przeniesienie rozwoju in-house — redukcja kosztów o 40%, prędkość dostarczania ×2",
+          "Wdrożenie rekomendacji samochodów opartych na AI i automatyzacji wsparcia",
+          "Strategia GTM: udane uruchomienie produktu w Polsce i na Ukrainie",
+          "Budowa sieci partnerów strategicznych w UE; adaptacja modelu biznesowego do standardów europejskich",
+          "Osiągnięcie 90% celowanych leadów w kampaniach BigData"
+        ]
+      },
+      {
+        "name": "AMRI — Instytut Badań Rynku Motoryzacyjnego",
+        "role": "Założyciel i CEO",
+        "period": "2020 — teraz",
+        "results": [
+          "Zbudowane od zera, od idei i koncepcji do nr 1 centrum analitycznego rynku motoryzacyjnego na Ukrainie, najbardziej znanego w kraju",
+          "Został najczęściej cytowanym ekspertem rynku motoryzacyjnego na Ukrainie — Forbes, Wired, Avtotsentr, Auto.ria, WardsAuto itp.",
+          "Stworzył pierwszą infrastrukturę Big Data dla rynku motoryzacyjnego w kraju: dashboardy Tableau, raporty miesięczne, modele prognostyczne",
+          "Dane AMRI wykorzystywane przez organy rządowe, partnerów międzynarodowych, dealerów i 120+ mediów",
+          "Zbudował szeroką sieć kontaktów zawodowych na Ukrainie i za granicą dzięki aktywnemu networkingowi",
+          "Wystąpienia na konferencjach AUTO.RIA, auto-campach. Komentarze na żywo w 1+1, ICTV, Kijów24, Suspilne, Radio NV, Maraton Narodowy",
+          "Autorskie kolumny dla Forbes, WardsAuto, Wired, Avtotsentr, 24 Kanał, lb.ua itp."
+        ]
+      },
+      {
+        "name": "West Auto Hub (WAH)",
+        "role": "Główny analityk biznesowy / Konsultant ds. marketingu i PR",
+        "period": "2017 — 2024",
+        "results": [
+          "Wielozadaniowa rola: wdrażałem analitykę, budowałem marketing, występowałem w filmach, tworzyłem treści",
+          "Opracowałem oprogramowanie do automatyzacji certyfikacji od zera — pełny cykl od odkrycia potrzeb do dostarczenia",
+          "Pracowałem nad systemem Webex24 i innymi produktami programowymi dla branży motoryzacyjnej",
+          "Budowanie dashboardów zarządczych; analiza efektywności działów, system KPI",
+          "Budowanie strategii marketingowej i PR od zera: pozycjonowanie, treści, komunikacja wideo",
+          "Uruchomienie kampanii performance opartych na danych; wzrost kwalifikowanych leadów"
+        ]
+      }
+    ]
+  },
+  "civic": {
+    "sectionTag": "Rzecznictwo",
+    "title": "Działalność obywatelska",
+    "subtitle": "Rzecznictwo zmian i legislacji",
+    "items": [
+      {
+        "title": "Projekt \"Mikołaj Zaporożec\" (2017)",
+        "desc": "Projekt medialny z milionami wyświetleń, który bezpośrednio doprowadził do zmian w ukraińskim prawie celnym i otworzył możliwości dla biznesu. Szeroki rezonans społeczny."
+      },
+      {
+        "title": "Organizacja \"Dostępne Auto\" (2017 — 2020)",
+        "desc": "Organizacja obywatelska założona po \"Mikołaju Zaporożcu\". Liberalizacja importu (2016), obniżenie standardów ekologicznych do Euro-2, zmiana akcyzy (2018) — otwarcie rynku dla biznesu."
+      },
+      {
+        "title": "AMRI — budowanie cywilizowanego rynku (2020 — teraz)",
+        "desc": "Instytut Badań Rynku Motoryzacyjnego jako inicjatywa społeczna — budowanie cywilizowanego rynku samochodów używanych na Ukrainie. Przejrzystość, walka z fałszowaniem przebiegu, analityka dla społeczeństwa."
+      },
+      {
+        "title": "Legalizacja samochodów retro i wartości historycznych",
+        "desc": "Aktywny udział w legalizacji samochodów retro. W 2020 roku zaimportował pierwszy samochód jako wartość historyczną na Ukrainie. W 2024 założył Staretro."
+      },
+      {
+        "title": "Praca legislacyjna (2014 — teraz)",
+        "desc": "Aktywny udział w kształtowaniu prawa: przejrzystość rynku, walka z fałszowaniem przebiegu."
+      }
+    ]
+  },
+  "media": {
+    "sectionTag": "Prasa i Media",
+    "title": "Media & Działalność publiczna",
+    "subtitle": "Najczęściej cytowany ekspert motoryzacyjny Ukrainy",
+    "quotes": [
+      {
+        "text": "Źródłem korupcji są celnicy, którzy mogą według własnego uznania ustalać wartość celną samochodu. Zaniżona wartość celna pozwala zmniejszyć kwotę podatku.",
+        "source": "Forbes Ukraine",
+        "link": "https://forbes.ua/inside/cherez-pilgi-tsini-na-vzhivani-avto-vpali-na-chvert-do-5100-i-znovu-zrosli-skilki-budut-koshtuvati-bu-mashini-dali-28072022-7413"
+      },
+      {
+        "text": "Szczyt cenowy masowego rynku używanych samochodów osobowych znajduje się w okolicach 5 tysięcy dolarów. To wskaźnik rzeczywistych możliwości ludności w zakresie zakupu transportu za własne pieniądze.",
+        "source": "Ekonomiczna Prawda",
+        "link": "https://epravda.com.ua/publications/2023/12/15/707718/"
+      },
+      {
+        "text": "In Ukraine, the secondary market significantly dominates. The market for new cars is extremely small. The car market of Ukraine has recovered to about 80% of the level before the full-scale invasion.",
+        "source": "WardsAuto",
+        "link": "https://www.wardsauto.com/news/archive-wards-war-slows-but-doesn-t-stop-ukraine-s-auto-industry/797184/"
+      }
+    ],
+    "mediaCount": "120+",
+    "mediaCountLabel": "partnerów medialnych",
+    "logos": [
+      "Forbes Ukraine",
+      "WardsAuto",
+      "Ekonomiczna Prawda",
+      "1+1",
+      "ICTV (Fakty)",
+      "Radio NV",
+      "Suspilne",
+      "Kijów24",
+      "24 Kanał",
+      "Hromadske Radio",
+      "TSN.ua",
+      "Maraton Narodowy",
+      "Gazeta Wyborcza",
+      "Polskie Radio 24",
+      "IBRM Samar",
+      "NV",
+      "ZN.UA",
+      "Obozrevatel",
+      "Apostrof",
+      "lb.ua",
+      "Delo.ua",
+      "finance.ua",
+      "Fokus",
+      "motofakty.pl"
+    ],
+    "categories": {
+      "speeches": "Wystąpienia publiczne — Konferencje AUTO.RIA, auto-campy, webinary, fora transformacji AI",
+      "tv": "TV i Radio — 1+1, ICTV, Kijów24, Suspilne, Maraton Narodowy, Radio NV, Hromadske Radio, Polskie Radio 24",
+      "blogs": "Blogi autorskie — Forbes, WardsAuto, Wired, Avtotsentr, Auto.ria, 24 Kanał, lb.ua itp."
+    }
+  },
+  "latwo": {
+    "sectionTag": "Ekosystem",
+    "title": "LATWO — Consulting that works",
+    "subtitle": "Ekosystem konsultingowy nowej generacji",
+    "description": "LATWO to nie tylko agencja. To platforma dla przedsiębiorców, którzy chcą budować systemowy biznes. Zamieniamy złożoność w jasność, a pomysły w mierzalne wyniki.",
+    "mission": "Pomaganie przedsiębiorcom w przejściu od chaosu do systemu — budowanie przewidywalnych, zarządzalnych, skalowalnych biznesów łączących zysk i wartości.",
+    "missionLabel": "Misja",
+    "cta": "Dowiedz się więcej o LATWO",
+    "services": [
+      {
+        "title": "Consulting Core",
+        "desc": "Strategia, systemy, proof of concept"
+      },
+      {
+        "title": "Data & Analytics",
+        "desc": "BI, rynki, KPI, decyzje oparte na danych"
+      },
+      {
+        "title": "AI & Automation",
+        "desc": "Wdrażanie AI i automatyzacja procesów"
+      },
+      {
+        "title": "Education & Events",
+        "desc": "Szkolenia, campy, przemawianie publiczne"
+      },
+      {
+        "title": "Implementation",
+        "desc": "Angażowanie partnerów do pełnego cyklu dostarczania"
+      }
+    ]
+  },
+  "contact": {
+    "sectionTag": "Kontakt",
+    "title": "Współpracujmy",
+    "subtitle": "Jeśli chcesz przenieść swój biznes na wyższy poziom, potrzebujesz konsultacji eksperckiej lub szukasz mówcy — napisz do mnie.",
+    "form": {
+      "name": "Twoje imię",
+      "namePlaceholder": "Jak się nazywasz?",
+      "email": "Email",
+      "message": "Wiadomość",
+      "messagePlaceholder": "Opowiedz o swoim zapytaniu lub projekcie...",
+      "submit": "Wyślij",
+      "sending": "Wysyłam...",
+      "success": "Dziękuję! Twoja wiadomość została odebrana.",
+      "error": "Błąd przy wysyłaniu wiadomości. Spróbuj ponownie."
+    },
+    "directLabel": "Kontakt bezpośredni",
+    "socialLabel": "Social media",
+    "info": {
+      "phone": "+380981980898",
+      "phoneFormatted": "+38 098 198 08 98"
+    }
+  },
+  "testimonials": {
+    "sectionTag": "Rekomendacje",
+    "title": "Co mówią o mnie",
+    "subtitle": "Rekomendacje kolegów i partnerów z LinkedIn",
+    "items": [
+      {
+        "name": "Wojciech Drzewiecki",
+        "role": "CEO & President, IBRM Samar",
+        "avatar": "drzewiecki",
+        "quote": "Z pełnym przekonaniem rekomenduję Stanisława Buczackiego jako wyjątkowego eksperta w obszarze analityki rynku motoryzacyjnego. Stworzył odpowiednik IBRM SAMAR na rynku ukraińskim, który szybko stał się podstawowym źródłem wiedzy o rynku motoryzacyjnym w Ukrainie."
+      },
+      {
+        "name": "Artem Umanets",
+        "role": "CEO AUTO.RIA",
+        "avatar": "umanets",
+        "quote": "Gorąco polecam Stanisława Buczackiego jako analityka biznesowego i eksperta od wejścia na rynek. Posiada rzadką kombinację głębokich umiejętności analitycznych i praktycznego myślenia przedsiębiorczego."
+      },
+      {
+        "name": "Felipe Munoz",
+        "role": "Motor Industry Specialist",
+        "avatar": "munoz",
+        "quote": "Pracowałem ze Stanisławem dzięki jego zaangażowaniu w pozyskiwanie informacji o ukraińskim rynku motoryzacyjnym. Jego profesjonalizm i oddanie wyjaśniają wysoką jakość jego danych."
+      },
+      {
+        "name": "Mikhail Hlushko",
+        "role": "CEO, Automoto.ua",
+        "avatar": "hlushko",
+        "quote": "Stanisław jest jednym z najlepszych analityków biznesowych rynku motoryzacyjnego na Ukrainie. Ma unikalne zdolności \"wyczuwania\" danych i budowania na ich podstawie trafnych wniosków."
+      },
+      {
+        "name": "Dmytro Dutko",
+        "role": "Product Designer, Dilizy.ai",
+        "avatar": "dutko",
+        "quote": "Praca ze Stanisławem była wyjątkowym doświadczeniem. Idealnie łączy głęboką wiedzę motoryzacyjną z ostrym myśleniem produktowym. Proaktywny, praktyczny lider, który naprawdę wie, jak połączyć wielkie cele biznesowe z konkretnymi rozwiązaniami produktowymi."
+      },
+      {
+        "name": "Piotr Baranowicz",
+        "role": "Vice President CEE, AUTO1 Group",
+        "avatar": "baranowicz",
+        "quote": "Stanisław to bardzo wykwalifikowany analityk biznesowy ukraińskiego rynku motoryzacyjnego. Pomógł nam lepiej zrozumieć to złożone środowisko prawne i biznesowe. Polecam kontakt ze Stanisławem każdemu zainteresowanemu pogłębieniem wiedzy o ukraińskim rynku samochodowym."
+      },
+      {
+        "name": "Klaudia Janczak",
+        "role": "Country Manager, BCA Polska",
+        "avatar": "janczak",
+        "quote": "Z przyjemnością polecam współpracę ze Stanisławem. Nasza współpraca zawsze przebiegała profesjonalnie i w dobrej atmosferze. To rzetelny i godny zaufania partner biznesowy!"
+      },
+      {
+        "name": "Daniel Artisiuk",
+        "role": "B2B Growth, carVertical",
+        "avatar": "artisiuk",
+        "quote": "Stanisław to osoba, do której się zwracasz, gdy potrzebujesz zrozumieć, co naprawdę dzieje się na rynku motoryzacyjnym, szczególnie na Ukrainie. Prawdziwa przyjemność z nim pracować!"
+      },
+      {
+        "name": "Vladimir Dubrovskiy",
+        "role": "Senior Economist, CASE Ukraine",
+        "avatar": "dubrovskyi",
+        "quote": "Młody, ambitny i bardzo entuzjastyczny profesjonalista z silnymi umiejętnościami pisarskimi, analitycznymi i rzeczniczymi. Wie prawie wszystko o ukraińskim rynku motoryzacyjnym."
+      },
+      {
+        "name": "Waldemar Lichter",
+        "role": "Senior Manager, Germany Trade and Invest",
+        "avatar": null,
+        "quote": "Najlepszy ekspert od tematyki motoryzacyjnej dla Ukrainy i Europy, jakiego znam! Gorąco polecam."
+      },
+      {
+        "name": "Maryna Aleksandrova",
+        "role": "Senior Product Manager, Automotive & AI SaaS",
+        "avatar": null,
+        "quote": "Z wielką przyjemnością polecam Stanisława jako wysoko wykwalifikowanego analityka danych, eksperta rynku motoryzacyjnego i specjalistę ds. strategicznego rozwoju biznesu."
+      }
+    ]
+  },
+  "footer": {
+    "rights": "Wszelkie prawa zastrzeżone."
+  },
+  "uvp": "Architekt systemowego biznesu: nie tylko zarządzam produktem — tworzę ekosystemy, w których marketing, IT i zarządzanie operacyjne działają jako jeden mechanizm, wzmocniony sztuczną inteligencją."
+}

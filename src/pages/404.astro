@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n';
+const u = ui.uk;
+---
+<Base lang="uk" title={u.notFound} noindex>
+  <main class="wrap lost">
+    <h1 class="h2">{u.notFound}</h1>
+    <p>{u.notFoundText}</p>
+    <p><a class="btn" href="/">{u.home}</a> <a class="btn btn--ghost" href="/en/">English</a> <a class="btn btn--ghost" href="/pl/">Polski</a></p>
+  </main>
+</Base>

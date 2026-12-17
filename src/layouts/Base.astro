@@ -1,0 +1,61 @@
+---
+import '@fontsource-variable/unbounded';
+import '@fontsource-variable/onest';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import portrait from '../assets/photos/portrait.jpg';
+import { locales, localeMeta, seo, type Locale } from '../i18n';
+import { site } from '../site';
+
+interface Props {
+  lang: Locale;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+const { lang, title = seo[lang].title, description = seo[lang].description, noindex = false, jsonLd = [] } = Astro.props;
+const canonical = new URL(localeMeta[lang].path, site.url).href;
+const og = await getImage({ src: portrait, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' });
+const ogUrl = new URL(og.src, site.url).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <link rel="canonical" href={canonical} />
+    {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(localeMeta[l].path, site.url).href} />)}
+    <link rel="alternate" hreflang="x-default" href={site.url + '/'} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Stanislav Buchatskyi" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={localeMeta[lang].og} />
+    {locales.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={localeMeta[l].og} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#E7E9E6" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    {lang === 'uk' && (
+      <script is:inline>
+        // Old links used ?lang=en / ?lang=pl; send them to the dedicated pages.
+        (function () {
+          var l = new URLSearchParams(location.search).get('lang');
+          if (l === 'en' || l === 'pl') location.replace('/' + l + '/' + location.hash);
+        })();
+      </script>
+    )}
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
