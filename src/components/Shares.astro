@@ -1,0 +1,35 @@
+---
+// Bars and the accessible table are one element: every row carries its own bar and value.
+import { content } from '../content/index.ts';
+import type { Locale } from '../routes.ts';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = content[lang].stock.chart;
+const scale = 30;
+const number = (n: number) => new Intl.NumberFormat(lang, { useGrouping: true }).format(n).replace(/^(\d)(\d{3})$/, lang === 'en' ? '$1,$2' : '$1 $2');
+const range = (a: number, b: number) => `${number(a)}–${number(b)}`;
+const rows = [
+  { label: t.first.replace(/(\d) (\d)/, '$1 $2'), value: 27.2 },
+  { label: range(3000, 5000), value: 21 },
+  { label: range(5000, 10000), value: 16.2 },
+  { label: range(10000, 20000), value: 13.1 },
+  { label: range(20000, 30000), value: 10 },
+  { label: range(30000, 50000), value: 6.8 },
+];
+const share = new Intl.NumberFormat(lang, { minimumFractionDigits: 1 });
+---
+<figure class="shares">
+  <table>
+    <caption>{t.title}</caption>
+    <thead><tr><th scope="col">{t.price}</th><th scope="col">{t.share}</th></tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{r.label}</th>
+          <td><span class="shares__row"><span class="shares__bar" style={`width:${(r.value / scale) * 100}%`}></span><span>{share.format(r.value)}%</span></span></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <figcaption>{t.scope}</figcaption>
+</figure>

@@ -1,12 +1,24 @@
 ---
-import Base from '../layouts/Base.astro';
-import { ui } from '../i18n';
-const u = ui.uk;
+import '@fontsource-variable/onest';
+import '../styles/global.css';
+import { content } from '../content/index.ts';
+import { localeMeta, locales, paths } from '../routes.ts';
+const { ui } = content.uk;
 ---
-<Base lang="uk" title={u.notFound} noindex>
-  <main class="wrap lost">
-    <h1 class="h2">{u.notFound}</h1>
-    <p>{u.notFoundText}</p>
-    <p><a class="btn" href="/">{u.home}</a> <a class="btn btn--ghost" href="/en/">English</a> <a class="btn btn--ghost" href="/pl/">Polski</a></p>
-  </main>
-</Base>
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{ui.notFound}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="wrap page-head">
+      <h1>{ui.notFound}</h1>
+      <p class="lede">{ui.notFoundText}</p>
+      <ul class="lost">{locales.map((l) => <li lang={l}><a href={paths.home[l]} hreflang={l}>{content[l].name}</a> ({localeMeta[l].name})</li>)}</ul>
+    </main>
+  </body>
+</html>

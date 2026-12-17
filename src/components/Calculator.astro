@@ -1,0 +1,56 @@
+---
+import { content } from '../content/index.ts';
+import { calculate, example, formatCash, formatStock, type Field } from '../lib/calculator.ts';
+import type { Locale } from '../routes.ts';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = content[lang].stock.calc;
+const r = calculate(example);
+const fields: { name: Field; label: string; mode: 'numeric' | 'decimal' }[] = [
+  { name: 'units', label: t.units, mode: 'numeric' },
+  { name: 'cost', label: t.cost, mode: 'decimal' },
+  { name: 'a', label: t.a, mode: 'numeric' },
+  { name: 'b', label: t.b, mode: 'numeric' },
+];
+const variants = [
+  { key: 'a', label: t.a, data: r.a },
+  { key: 'b', label: t.b, data: r.b },
+];
+---
+<div class="calc" data-calculator data-errors={JSON.stringify(t.errors)}>
+  <form hidden novalidate autocomplete="off">
+    {fields.map((f) => (
+      <p class="field">
+        <label for={`calc-${f.name}`}>{f.label}</label>
+        <input id={`calc-${f.name}`} name={f.name} type="text" inputmode={f.mode} value={String(example[f.name])} aria-describedby={`calc-${f.name}-error`} maxlength="14" />
+        <span class="field__error" id={`calc-${f.name}-error`}></span>
+      </p>
+    ))}
+    <button type="reset" class="link">{t.reset}</button>
+  </form>
+  <div class="calc__result" aria-live="polite" aria-atomic="true">
+    <table>
+      <thead>
+        <tr>
+          <td></td>
+          {variants.map((v) => <th scope="col"><span class="calc__days" data-out={`days-${v.key}`}>{v.data.days}</span> {v.label}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">{t.avg}</th>
+          {variants.map((v) => <td data-out={`stock-${v.key}`}>{formatStock(v.data.stock, lang)}</td>)}
+        </tr>
+        <tr>
+          <th scope="row">{t.cash}</th>
+          {variants.map((v) => <td data-out={`cash-${v.key}`}>{formatCash(v.data.cash, lang)}</td>)}
+        </tr>
+      </tbody>
+    </table>
+    <p class="calc__diff"><span>{t.diff}</span> <strong data-out="difference">{formatCash(r.difference, lang, true)}</strong></p>
+  </div>
+  <div class="calc__notes">
+    <p>{t.formula}</p>
+    <p>{t.note}</p>
+  </div>
+</div>

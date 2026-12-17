@@ -1,0 +1,36 @@
+---
+import { content } from '../content/index.ts';
+import { localeMeta, locales, paths, type Locale, type PageKey } from '../routes.ts';
+interface Props { lang: Locale; page: PageKey }
+const { lang, page } = Astro.props;
+const c = content[lang];
+const home = page === 'home' ? '' : paths.home[lang];
+const links = [
+  { href: `${home}#about`, label: c.nav.about },
+  { href: `${home}#cases`, label: c.nav.cases },
+  { href: `${home}#expertise`, label: c.nav.expertise },
+  { href: paths.press[lang], label: c.nav.press, current: page === 'press' },
+];
+---
+<a class="skip" href="#main">{c.ui.skip}</a>
+<header class="bar">
+  <div class="wrap bar__inner">
+    <a class="mark" href={paths.home[lang]} aria-current={page === 'home' ? 'page' : undefined}>{c.name}</a>
+    <nav class="bar__nav" aria-label={c.ui.menu}>
+      {links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+    <nav class="langs" aria-label={c.ui.language}>
+      {locales.map((l) => (
+        <a href={paths[page][l]} hreflang={l} lang={l} aria-label={localeMeta[l].name} aria-current={l === lang ? 'true' : undefined}>{localeMeta[l].label}</a>
+      ))}
+    </nav>
+    <a class="btn btn--small bar__write" href="#contact">{c.nav.write}</a>
+    <details class="menu">
+      <summary>{c.ui.menu}</summary>
+      <nav aria-label={c.ui.menu}>
+        {links.map((l) => <a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
+        <a href="#contact">{c.nav.write}</a>
+      </nav>
+    </details>
+  </div>
+</header>

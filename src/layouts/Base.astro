@@ -1,50 +1,51 @@
 ---
-import '@fontsource-variable/unbounded';
 import '@fontsource-variable/onest';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import portrait from '../assets/photos/portrait.jpg';
-import { locales, localeMeta, seo, type Locale } from '../i18n';
-import { site } from '../site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { content } from '../content/index.ts';
+import { absolute, localeMeta, locales, paths, seo, type Locale, type PageKey } from '../routes.ts';
+import { jsonLd } from '../lib/jsonld.ts';
 
-interface Props {
-  lang: Locale;
-  title?: string;
-  description?: string;
-  noindex?: boolean;
-  jsonLd?: Record<string, unknown>[];
-}
-const { lang, title = seo[lang].title, description = seo[lang].description, noindex = false, jsonLd = [] } = Astro.props;
-const canonical = new URL(localeMeta[lang].path, site.url).href;
-const og = await getImage({ src: portrait, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg' });
-const ogUrl = new URL(og.src, site.url).href;
+interface Props { lang: Locale; page: PageKey }
+const { lang, page } = Astro.props;
+const { title, description } = seo[page][lang];
+const canonical = absolute(paths[page][lang]);
+const cover = absolute(`/og/${page}-${lang}.jpg`);
+const c = content[lang];
+const coverAlt = { home: `${c.name}. ${c.home.role}`, stock: c.stock.title, ai: c.ai.title, press: c.press.title }[page];
+const photo = absolute((await getImage({ src: portrait, width: 853, format: 'jpg' })).src);
+const ogType = page === 'home' ? 'profile' : page === 'stock' ? 'article' : 'website';
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} id="top">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={canonical} />
-    {locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(localeMeta[l].path, site.url).href} />)}
-    <link rel="alternate" hreflang="x-default" href={site.url + '/'} />
-    <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="Stanislav Buchatskyi" />
+    {locales.map((l) => <link rel="alternate" hreflang={l} href={absolute(paths[page][l])} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(paths[page].uk)} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={c.name} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image" content={cover} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={coverAlt} />
     <meta property="og:locale" content={localeMeta[lang].og} />
     {locales.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={localeMeta[l].og} />)}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#E7E9E6" />
+    <meta name="theme-color" content="#F7F6F1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
-    {lang === 'uk' && (
+    {page === 'home' && lang === 'uk' && (
       <script is:inline>
         // Old links used ?lang=en / ?lang=pl; send them to the dedicated pages.
         (function () {
@@ -53,9 +54,12 @@ const ogUrl = new URL(og.src, site.url).href;
         })();
       </script>
     )}
-    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd(page, lang, photo)).replace(/</g, '\\u003c')} />
   </head>
-  <body>
-    <slot />
+  <body data-page={page}>
+    <Header lang={lang} page={page} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer lang={lang} />
+    <script>import '../scripts/site.ts';</script>
   </body>
 </html>

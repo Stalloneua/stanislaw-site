@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../views/Home.astro';
+import Stock from '../views/Stock.astro';
+import Ai from '../views/Ai.astro';
+import Press from '../views/Press.astro';
+import { locales, pageKeys, paths, type Locale, type PageKey } from '../routes.ts';
+
+export function getStaticPaths() {
+  return pageKeys.flatMap((page) =>
+    locales.map((lang) => ({ params: { path: paths[page][lang].replace(/^\/|\/$/g, '') || undefined }, props: { page, lang } })),
+  );
+}
+interface Props { page: PageKey; lang: Locale }
+const { page, lang } = Astro.props;
+const View = { home: Home, stock: Stock, ai: Ai, press: Press }[page];
+---
+<Base lang={lang} page={page}><View lang={lang} /></Base>

@@ -1,0 +1,20 @@
+---
+import { content, type MailTopic } from '../content/index.ts';
+import type { Locale } from '../routes.ts';
+import ContactLines from './ContactLines.astro';
+import MailLink from './MailLink.astro';
+import Rich from './Rich.astro';
+interface Props { lang: Locale; topic: MailTopic; label: string; note?: string; placement: string }
+const { lang, topic, label, note, placement } = Astro.props;
+const c = content[lang];
+---
+<section class="contact contact--compact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap grid">
+    <div class="contact__text">
+      <h2 id="contact-title"><Rich text={c.home.contactBlock.title} /></h2>
+      {note && <p><Rich text={note} /></p>}
+      <p><MailLink class="btn" lang={lang} topic={topic} placement={placement}>{label}</MailLink></p>
+    </div>
+    <div class="contact__lines"><ContactLines lang={lang} topic={topic} placement={`${placement}-lines`} /></div>
+  </div>
+</section>

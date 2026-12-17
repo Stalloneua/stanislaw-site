@@ -1,0 +1,21 @@
+---
+import { content } from '../content/index.ts';
+import { paths, type Locale } from '../routes.ts';
+import { site } from '../site.ts';
+import Rich from './Rich.astro';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const c = content[lang];
+---
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p>© {new Date().getFullYear()} <span lang="uk">{content.uk.name}</span>, <span lang="pl">{content.pl.name}</span>, <span lang="en">{content.en.name}</span></p>
+    <p class="foot__data"><Rich text={c.home.data} /></p>
+    <ul>
+      <li><a href={paths.stock[lang]}>{c.home.example.title}</a></li>
+      <li><a href={paths.ai[lang]}>{c.home.expertise.items.find((s) => s.key === 'ai')!.more}</a></li>
+      {site.socials.map((s) => <li><a href={s.href} rel="me noopener">{s.label}</a></li>)}
+      <li><a href="#top">{c.ui.back}</a></li>
+    </ul>
+  </div>
+</footer>

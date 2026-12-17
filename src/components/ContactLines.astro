@@ -1,0 +1,31 @@
+---
+// Direct contacts. The address is readable and selectable even without JavaScript.
+import { site } from '../site.ts';
+import { content, type MailTopic } from '../content/index.ts';
+import type { Locale } from '../routes.ts';
+import MailLink from './MailLink.astro';
+interface Props { lang: Locale; topic: MailTopic; placement: string }
+const { lang, topic, placement } = Astro.props;
+const { ui } = content[lang];
+const id = `email-${placement}`;
+---
+<dl class="lines">
+  <div>
+    <dt>{ui.email}</dt>
+    <dd>
+      <MailLink lang={lang} topic={topic} placement={placement}><span id={id}>{site.email}</span></MailLink>
+      <span class="copy">
+        <button type="button" class="link" hidden data-copy={id} data-event="contact_intent" data-channel="email" data-topic={topic} data-placement={`${placement}_copy`} data-success={ui.success} data-error={ui.error}>{ui.copyEmail}</button>
+        <span role="status" data-copy-status></span>
+      </span>
+    </dd>
+  </div>
+  <div>
+    <dt>{ui.phone}</dt>
+    <dd><a href={`tel:${site.phone}`} data-event="contact_intent" data-channel="phone" data-topic={topic} data-placement={placement}>{site.phoneFormatted}</a></dd>
+  </div>
+  <div>
+    <dt>LinkedIn</dt>
+    <dd><a href={site.linkedin} rel="me noopener" data-event="contact_intent" data-channel="linkedin" data-topic={topic} data-placement={placement}>{content[lang].name}</a></dd>
+  </div>
+</dl>

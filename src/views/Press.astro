@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/photos/portrait.jpg';
+import CompactContact from '../components/CompactContact.astro';
+import MailLink from '../components/MailLink.astro';
+import Rich from '../components/Rich.astro';
+import { content } from '../content/index.ts';
+import type { Locale } from '../routes.ts';
+import { site } from '../site.ts';
+import { sources } from '../sources.ts';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const c = content[lang];
+const p = c.press;
+const [first, rest] = [p.list.items.slice(0, 4), p.list.items.slice(4)];
+const lists = [{ items: first, more: false }, { items: rest, more: true }];
+// The name stays on one line on wide screens.
+const [before, after] = p.title.split(c.name);
+---
+<header class="page-head page-head--photo wrap">
+  <div>
+  <h1>{before}<span class="oneline">{c.name}</span>{after}</h1>
+  <p class="lede"><Rich text={p.lede} /></p>
+  <p class="actions">
+    <MailLink class="btn" lang={lang} topic="press" placement="press_top">{p.mail}</MailLink>
+    <a class="btn btn--ghost" href={`tel:${site.phone}`} data-event="contact_intent" data-channel="phone" data-topic="press" data-placement="press_top">{p.tel}</a>
+  </p>
+  </div>
+  <Image src={portrait} alt={c.home.portraitAlt} widths={[400, 720]} sizes="25rem" format="webp" quality={82} />
+</header>
+<div class="wrap prose">
+  <section>
+    <h2><Rich text={p.bio.title} /></h2>
+    <p id="bio">{p.bio.text}</p>
+    <p class="copy">
+      <button type="button" class="link" hidden data-copy="bio" data-success={c.ui.success} data-error={c.ui.error} data-event="speaker_bio_copy" data-placement="press_bio">{c.ui.copyBio}</button>
+      <span role="status" data-copy-status></span>
+    </p>
+  </section>
+  <section>
+    <h2><Rich text={p.topics.title} /></h2>
+    <ul class="topics">{p.topics.items.map((x) => <li><Rich text={x} /></li>)}</ul>
+  </section>
+  <section>
+    <h2><Rich text={p.list.title} /></h2>
+    {lists.map(({ items, more }) => {
+      const Tag = more ? 'details' : 'div';
+      return (
+        <Tag>
+          {more && <summary>{c.ui.more}</summary>}
+          <ul class="works">
+            {items.map((w) => (
+              <li>
+                <a href={sources[w.key]} rel="noopener" data-event="source_open" data-source={w.key}>{w.text}</a>
+                <span>{w.outlet}, {w.year}, {w.lang.toUpperCase().replace('UK', 'UA')}</span>
+              </li>
+            ))}
+          </ul>
+        </Tag>
+      );
+    })}
+  </section>
+</div>
+<CompactContact lang={lang} topic="press" label={p.mail} placement="press_contact" />

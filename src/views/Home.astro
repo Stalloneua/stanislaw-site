@@ -1,0 +1,135 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/photos/portrait.jpg';
+import talk from '../assets/photos/talk-chart.jpg';
+import zaporozhets from '../assets/photos/zaporozhets.jpg';
+import ContactLines from '../components/ContactLines.astro';
+import Lot from '../components/Lot.astro';
+import MailLink from '../components/MailLink.astro';
+import Rich from '../components/Rich.astro';
+import { content } from '../content/index.ts';
+import { paths, type Locale } from '../routes.ts';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const c = content[lang];
+const h = c.home;
+---
+<section class="hero wrap">
+  <Image class="hero__photo" src={portrait} alt={h.portraitAlt} widths={[240, 480, 720, 853]} sizes="(min-width: 60rem) 30rem, 8rem" loading="eager" fetchpriority="high" format="webp" quality={82} />
+  <div class="hero__text">
+    <h1><span class="hero__name">{c.name}</span> <span class="hero__role">{h.role}</span></h1>
+    <p class="hero__lede"><Rich text={h.lede} /></p>
+    <p class="hero__head"><Rich text={h.head} /></p>
+    <p class="actions">
+      <a class="btn" href="#contact">{h.contact}</a>
+      <a class="btn btn--ghost" href="#about">{h.story}</a>
+    </p>
+  </div>
+</section>
+
+<section class="story" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <header class="story__head">
+      <h2 id="about-title"><Rich text={h.about.title} /></h2>
+      <p class="lede"><Rich text={h.about.lede} /></p>
+    </header>
+    <ol class="chapters" id="projects">
+      {h.about.chapters.map((ch, i) => (
+        <li class="chapter" id={i === h.about.chapters.length - 1 ? 'latwo' : undefined}>
+          <p class="chapter__year">{ch.year}</p>
+          <div class="chapter__text">
+            <h3><Rich text={ch.title} /></h3>
+            <p><Rich text={ch.body} /></p>
+            {i === 1 && (
+              <figure>
+                <Image src={zaporozhets} alt={h.about.photoAlt} widths={[400, 640, 800]} sizes="(min-width: 60rem) 40rem, 92vw" format="webp" quality={80} />
+                <figcaption>{h.about.photoCaption}</figcaption>
+              </figure>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="media wrap" id="media" aria-labelledby="media-title">
+  <span id="testimonials"></span>
+  <h2 id="media-title"><Rich text={h.media.title} /></h2>
+  <div class="media__grid">
+    <Image class="media__photo" src={talk} alt={h.media.photoAlt} widths={[480, 800, 1200, 1600]} sizes="(min-width: 60rem) 42rem, 92vw" format="webp" quality={78} />
+    <div class="media__text">
+      <ul class="figures">
+        {h.media.figures.map((f) => <li><strong>{f.value}</strong> {f.label}</li>)}
+      </ul>
+      {h.media.body.map((p) => <p><Rich text={p} /></p>)}
+      <p class="actions">
+        <MailLink class="btn" lang={lang} topic="press" placement="home_media">{h.media.mail}</MailLink>
+        <a href={paths.press[lang]} data-event="example_open" data-destination="press" data-placement="home_media">{h.media.press}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="cases wrap" id="cases" aria-labelledby="cases-title">
+  <h2 id="cases-title"><Rich text={h.cases.title} /></h2>
+  <div class="notes">
+    {h.cases.items.map((n) => (
+      <article>
+        <h3><Rich text={n.title} /></h3>
+        {n.body.map((p) => <p><Rich text={p} /></p>)}
+        <p class="source"><Rich text={n.source} /></p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="example" aria-labelledby="example-title">
+  <div class="wrap grid">
+    <div class="example__text">
+      <h2 id="example-title"><Rich text={h.example.title} /></h2>
+      {h.example.body.map((p) => <p><Rich text={p} /></p>)}
+      <p><a class="btn btn--light" href={paths.stock[lang]} data-event="example_open" data-destination="stock" data-placement="home_example">{h.example.link}</a></p>
+    </div>
+    <Lot label={h.example.figureAlt} base={h.example.base} extra={h.example.extra} />
+  </div>
+</section>
+
+<section class="services wrap" id="expertise" aria-labelledby="expertise-title">
+  <h2 id="expertise-title"><Rich text={h.expertise.title} /></h2>
+  <ol>
+    {h.expertise.items.map((s) => (
+      <li class="service" id={`service-${s.key}`}>
+        <h3><Rich text={s.title} /></h3>
+        <div>
+          <p><Rich text={s.body} /></p>
+          <p><Rich text={s.result} /></p>
+          <p class="service__links">
+            <MailLink lang={lang} topic={s.key} placement="home_services">{s.mail}</MailLink>
+            {s.more && <a href={paths.ai[lang]} data-event="example_open" data-destination="ai" data-placement="home_services">{s.more}</a>}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="service service--start">
+    <h3><Rich text={h.expertise.startTitle} /></h3>
+    <p><Rich text={h.expertise.start} /></p>
+  </div>
+</section>
+
+<section class="offwork wrap" aria-labelledby="offwork-title">
+  <h2 id="offwork-title"><Rich text={h.offwork.title} /></h2>
+  <div>{h.offwork.body.map((p) => <p><Rich text={p} /></p>)}</div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap grid">
+    <div class="contact__text">
+      <h2 id="contact-title"><Rich text={h.contactBlock.title} /></h2>
+      <p class="lede"><Rich text={h.contactBlock.body} /></p>
+      <p><MailLink class="btn" lang={lang} topic="general" placement="home_contact">{h.contactBlock.mail}</MailLink></p>
+    </div>
+    <div class="contact__lines"><ContactLines lang={lang} topic="general" placement="home_contact-lines" /></div>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+---
+import { mailto } from '../lib/text.ts';
+import { content, type MailTopic } from '../content/index.ts';
+import type { Locale } from '../routes.ts';
+interface Props { lang: Locale; topic: MailTopic; placement: string; class?: string }
+const { lang, topic, placement, class: cls } = Astro.props;
+---
+<a class={cls} href={mailto(content[lang].mail[topic])} data-event="contact_intent" data-channel="email" data-topic={topic} data-placement={placement}><slot /></a>

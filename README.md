@@ -1,35 +1,44 @@
 # stanislaw.latwo.eu
 
-Personal site of Stanislav Buchatskyi. Static site built with [Astro](https://astro.build), three language versions:
+Personal site of Stanislav Buchatskyi: the story, research, media work and ways to work together.
+Astro, static output, no runtime dependencies. Ukrainian, Polish and English.
 
-| URL | Language |
-| --- | --- |
-| `/` | Ukrainian |
-| `/en/` | English |
-| `/pl/` | Polish |
+| Page | Ukrainian | Polish | English |
+| --- | --- | --- | --- |
+| home | `/` | `/pl/` | `/en/` |
+| stock | `/oborotnist-avto/` | `/pl/rotacja-zapasu/` | `/en/inventory-turnover/` |
+| ai | `/ai-dlia-avtobiznesu/` | `/pl/ai-dla-dealerow/` | `/en/automotive-ai/` |
+| press | `/media/` | `/pl/media/` | `/en/media/` |
 
-Old links with `?lang=en` / `?lang=pl` are redirected to `/en/` and `/pl/`.
+## Work on the site
 
-## Editing content
-
-- All texts: `src/content/uk.json`, `en.json`, `pl.json` (same structure in each file).
-- Phone, email, social links: `src/site.ts`. The email link is shown only when `email` is filled in.
-- SEO title/description per language and small interface words: `src/i18n.ts`.
-- Photos: `src/assets/photos/`, company logos: `src/assets/logos/`, testimonial photos: `src/assets/avatars/`.
-  Images are resized and converted to WebP at build time.
-- Page layout: `src/components/Page.astro`, styles: `src/styles/global.css`
-  (design decisions are recorded at the top of that file).
-
-## Local run
-
-```bash
+```
 npm ci
-npm run dev      # http://localhost:4321
-npm run build    # output in dist/
+npm run dev      # local site
+npm run build    # writes dist/
+npm test         # calculator rules and the built pages; run after the build
 ```
 
-## Deploy
+## Where things are
 
-Cloudflare Pages, project `stanislaw-site` in the account that holds the `latwo.eu` zone. Every push to `main` is built
-(`npm run build`, output `dist/`) and published automatically; other branches get a preview address.
-Node version: `.node-version`. Response headers: `public/_headers`.
+- `src/content/{uk,pl,en}.ts` – all texts. Source links are written as `[[key|link text]]`, keys are in `src/sources.ts`.
+- `src/routes.ts` – addresses, page titles and descriptions.
+- `src/site.ts` – email, phone, social profiles, dates. Update `contentUpdated` when the texts change.
+- `src/views/` – one file per page type; `src/components/` – shared parts.
+- `src/lib/calculator.ts` – the inventory formula and number parsing.
+- `src/lib/jsonld.ts` – structured data.
+- `public/og/` – social covers. Redraw them with `scripts/covers.mjs` after changing names or titles.
+- `archive/` – texts, logos and testimonials of the previous version. Not part of the build.
+
+This is a personal site. LATWO is one of the projects in the story, not the owner of the site.
+
+## Analytics
+
+No service is connected. `src/lib/events.ts` sends `contact_intent`, `example_open`, `calculator_used`,
+`source_open` and `speaker_bio_copy` to an empty handler; the file shows how to connect one.
+
+## Publishing
+
+Cloudflare Pages, project `stanislaw-site` in the account that holds the `latwo.eu` zone: `npm run build`, output `dist/`,
+Node from `.node-version`, response headers from `public/_headers`. Every push to `main` goes to production, so finish
+and check work on another branch first. Branch previews on `*.pages.dev` are closed to search engines.

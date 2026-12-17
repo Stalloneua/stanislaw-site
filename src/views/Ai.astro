@@ -1,0 +1,50 @@
+---
+import CompactContact from '../components/CompactContact.astro';
+import MailLink from '../components/MailLink.astro';
+import Rich from '../components/Rich.astro';
+import { content } from '../content/index.ts';
+import { paths, type Locale } from '../routes.ts';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const c = content[lang];
+const a = c.ai;
+const card = a.example.card;
+---
+<header class="page-head wrap">
+  <h1><Rich text={a.title} /></h1>
+  <p class="lede"><Rich text={a.lede} /></p>
+  <p class="byline"><a href={paths.home[lang]} rel="author">{c.name}</a></p>
+</header>
+<section class="wrap talk" aria-labelledby="talk-title">
+  <div class="talk__text">
+    <h2 id="talk-title"><Rich text={a.example.title} /></h2>
+    <blockquote><p><Rich text={a.example.quote} /></p></blockquote>
+    <p><Rich text={a.example.reply} /></p>
+    <p><Rich text={a.example.task} /></p>
+  </div>
+  <figure class="record">
+    <figcaption>{card.title}</figcaption>
+    <p class="record__task">{card.task}</p>
+    <dl>
+      <div class="record__gap"><dt>{card.due}</dt><dd>{card.dueValue}</dd></div>
+      <div><dt>{card.status}</dt><dd>{card.statusValue}</dd></div>
+    </dl>
+    <p class="record__note">{card.note}</p>
+  </figure>
+</section>
+<div class="wrap prose">
+  <section>
+    <h2><Rich text={a.steps.title} /></h2>
+    <ol class="steps">{a.steps.items.map((x) => <li><Rich text={x} /></li>)}</ol>
+  </section>
+  <section>
+    <h2><Rich text={a.result.title} /></h2>
+    <p><Rich text={a.result.body} /></p>
+  </section>
+  <section>
+    <h2><Rich text={a.teams.title} /></h2>
+    <p><Rich text={a.teams.body} /></p>
+    <p><MailLink lang={lang} topic="training" placement="ai_training">{a.mailTraining}</MailLink></p>
+  </section>
+</div>
+<CompactContact lang={lang} topic="ai" label={a.mailAi} note={a.privacy} placement="ai_contact" />

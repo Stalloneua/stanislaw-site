@@ -1,0 +1,40 @@
+---
+import Calculator from '../components/Calculator.astro';
+import CompactContact from '../components/CompactContact.astro';
+import Rich from '../components/Rich.astro';
+import Shares from '../components/Shares.astro';
+import { content } from '../content/index.ts';
+import { paths, type Locale } from '../routes.ts';
+import { stockPublished } from '../site.ts';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const c = content[lang];
+const s = c.stock;
+const date = new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(stockPublished));
+---
+<article>
+  <header class="page-head wrap">
+    <h1><Rich text={s.title} /></h1>
+    <p class="lede"><Rich text={s.lede} /></p>
+    <p class="byline"><a href={paths.home[lang]} rel="author">{c.name}</a>, <time datetime={stockPublished}>{date}</time></p>
+  </header>
+  <div class="wrap"><Calculator lang={lang} /></div>
+  <div class="wrap prose">
+    <section>
+      <h2><Rich text={s.reading.title} /></h2>
+      {s.reading.body.map((p) => <p><Rich text={p} /></p>)}
+    </section>
+    <section>
+      <h2><Rich text={s.listing.title} /></h2>
+      {s.listing.body.map((p) => <p><Rich text={p} /></p>)}
+      <Shares lang={lang} />
+      {s.listing.after.map((p) => <p><Rich text={p} /></p>)}
+      <ul class="source">{s.listing.sources.map((x) => <li><Rich text={x} /></li>)}</ul>
+    </section>
+    <section>
+      <h2><Rich text={s.check.title} /></h2>
+      {s.check.body.map((p) => <p><Rich text={p} /></p>)}
+    </section>
+  </div>
+</article>
+<CompactContact lang={lang} topic="stock" label={s.check.mail} placement="stock_contact" />
