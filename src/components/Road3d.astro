@@ -1,0 +1,23 @@
+---
+// The road seen from the driver's seat: a flat plane laid down in 3D with years
+// painted on the asphalt of the right lane. Scripts move `[data-road-track]` only.
+// `repeat` paints the years several times in a row so the hero can loop without a seam.
+interface Props { years: string[]; repeat?: number }
+const { years, repeat = 1 } = Astro.props;
+const STEP = 880; // distance between two painted years, in px on the plane
+const NEAR = 3244; // where a year sits on the plane when it is "reached"
+const marks = Array.from({ length: years.length * repeat }, (_, k) => ({ year: years[k % years.length], top: NEAR - k * STEP }));
+const start = repeat > 1 ? years.length * STEP : 0;
+---
+<div class="road3d" aria-hidden="true">
+  <div class="road3d__plane">
+    <div class="road3d__surface"></div>
+    <div class="road3d__edge road3d__edge--l"></div>
+    <div class="road3d__edge road3d__edge--r"></div>
+    <div class="road3d__track" data-road-track data-step={STEP} data-years={years.length} style={`transform:translateY(${start}px)`}>
+      <div class="road3d__dash"></div>
+      {marks.map((m) => <span class="road3d__year" style={`top:${m.top}px`}>{m.year}</span>)}
+    </div>
+  </div>
+  <div class="road3d__fog"></div>
+</div>

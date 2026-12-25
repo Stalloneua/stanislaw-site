@@ -17,8 +17,15 @@ Old links with `?lang=en` / `?lang=pl` are redirected to `/en/` and `/pl/`.
 - SEO title/description per language and small interface words: `src/i18n.ts`.
 - Photos: `src/assets/photos/`, company logos: `src/assets/logos/`, testimonial photos: `src/assets/avatars/`.
   Images are resized and converted to WebP at build time.
-- Page layout: `src/components/Page.astro`, styles: `src/styles/global.css`
-  (design decisions are recorded at the top of that file).
+- Page layout: `src/components/Page.astro`, the 3D road: `src/components/Road3d.astro`, styles: `src/styles/global.css`.
+- Everything that moves: `src/scripts/` (one small file per block, started from `main.ts`).
+  The page reads completely without them.
+- Rows in "Experience" open by default when `current` is `true`; a row without `link` or `period` simply omits them.
+
+## Design
+
+`DESIGN.md` is the design contract: palette, type, the road, what moves in each block and why,
+what is banned, and the checks to run before handing work over. Read it before changing anything visual.
 
 ## Local run
 

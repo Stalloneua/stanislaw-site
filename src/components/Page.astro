@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
+import Road3d from './Road3d.astro';
 import { content, locales, localeMeta, seo, ui, type Locale } from '../i18n';
 import { site } from '../site';
 import portrait from '../assets/photos/portrait.jpg';
@@ -22,19 +23,50 @@ const byKey = (mods: Record<string, { default: ImageMetadata }>) =>
 const logos = byKey(import.meta.glob('../assets/logos/*', { eager: true }));
 const avatars = byKey(import.meta.glob('../assets/avatars/*', { eager: true }));
 
+// The pill holds five links; the menu on small screens lists every section.
 const nav = [
   ['about', t.nav.about],
-  ['expertise', t.nav.expertise],
   ['projects', t.nav.projects],
   ['cases', t.nav.caseStudies],
-  ['media', t.nav.media],
   ['testimonials', t.nav.testimonials],
-  ['latwo', t.nav.latwo],
+  ['media', t.nav.media],
+] as const;
+const menu = [
+  ['now', t.now.title],
+  ['expertise', t.nav.expertise],
+  ['about', t.nav.about],
+  ['timeline', t.about.timeline_title],
+  ['projects', t.nav.projects],
+  ['cases', t.nav.caseStudies],
+  ['testimonials', t.nav.testimonials],
+  ['data', t.data.title],
+  ['media', t.nav.media],
+  ['civic', t.nav.civic],
+  ['education', t.nav.education],
+  ['contact', t.nav.contact],
 ] as const;
 
 const initials = (name: string) => name.split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const tel = `tel:${site.phone}`;
+const linkedin = site.socials.find((s) => s.id === 'linkedin')!.href;
+const [roleA, ...roleRest] = t.hero.role.split('. ');
+const roleLines = roleRest.length ? [`${roleA}.`, roleRest.join('. ')] : [t.hero.role];
+
+// Family tree for "Outside work": one person, then 2, 4 and 8 ancestors.
+const tree = { nodes: [] as { x: number; y: number; g: number }[], links: [] as { d: string; g: number }[] };
+for (let g = 0; g < 4; g++) {
+  const n = 2 ** g;
+  for (let i = 0; i < n; i++) {
+    const x = 6 + g * 100;
+    const y = (160 / n) * (i + 0.5);
+    tree.nodes.push({ x, y, g });
+    if (g > 0) {
+      const py = (160 / (n / 2)) * (Math.floor(i / 2) + 0.5);
+      tree.links.push({ d: `M${x - 92} ${py}H${x - 46}V${y}H${x}`, g });
+    }
+  }
+}
 
 const jsonLd = [
   {
@@ -90,12 +122,11 @@ const jsonLd = [
             </li>
           ))}
         </ul>
-        <a class="btn btn--small" href="#contact">{t.hero.cta}</a>
-        <details class="menu">
+        <a class="btn btn--go" href="#contact">{t.hero.cta}</a>
+        <details class="menu" data-menu>
           <summary aria-label={u.menu}><Icon name="menu" size={22} /></summary>
           <nav class="menu__panel" aria-label={u.menu}>
-            {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
-            <a href="#contact">{t.nav.contact}</a>
+            {menu.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
           </nav>
         </details>
       </div>
@@ -103,120 +134,179 @@ const jsonLd = [
   </header>
 
   <main id="main">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <h1 class="hero__name">{t.hero.title.split(' ').map((w) => <span>{w}</span>)}</h1>
-          <p class="hero__lede">{t.hero.subtitle}</p>
-          <p class="hero__desc">{t.about.p3}</p>
-          <div class="hero__actions">
-            <a class="btn" href="#contact">{t.hero.cta}</a>
-            <a class="btn btn--ghost" href="#about">{t.hero.cta_secondary}</a>
+    <!-- Hero: the road drives by itself; a year button drives to that year -->
+    <section class="hero" data-hero>
+      <figure class="hero__photo">
+        <Image src={portrait} alt={t.hero.photoAlt} widths={[420, 640, 853]} sizes="(min-width: 861px) 44vw, 100vw" loading="eager" fetchpriority="high" />
+      </figure>
+      <div class="wrap hero__main">
+        <h1 class="hero__name">{t.hero.title.split(' ').map((w) => <span>{w}</span>)}</h1>
+        <p class="hero__role">{roleLines.map((l) => <span>{l}</span>)}</p>
+        <p class="hero__sub">{t.hero.sub}</p>
+        <div class="hero__actions">
+          <a class="btn btn--go" href="#contact">{t.hero.cta}</a>
+          <a class="btn btn--ghost" href="#now">{t.hero.cta_secondary}</a>
+        </div>
+        <ul class="hero__facts">
+          {t.hero.facts.map((f) => <li>{f}</li>)}
+        </ul>
+      </div>
+      <div class="hero__road">
+        <Road3d years={t.hero.milestones.map((m) => m.year)} repeat={3} />
+        <div class="hud">
+          <div class="hud__lines">
+            {t.hero.milestones.map((m, i) => (
+              <p class:list={['hud__line', i === 0 && 'is-on']} data-line><strong>{m.year}</strong>{' '}{m.text}</p>
+            ))}
           </div>
-          <dl class="facts">
-            <div><dt>200+</dt><dd>{t.stats.mentions}</dd></div>
-            <div><dt>120+</dt><dd>{t.stats.media}</dd></div>
-            <div><dt>10+</dt><dd>{t.stats.experience}</dd></div>
-            <div><dt>UA, PL, CEE</dt><dd>{t.stats.markets.split(':')[0]}</dd></div>
-          </dl>
-        </div>
-        <figure class="hero__photo">
-          <Image src={portrait} alt={t.hero.title} widths={[420, 640, 853]} sizes="(min-width: 960px) 34vw, 90vw" loading="eager" fetchpriority="high" />
-        </figure>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section id="about" class="section">
-      <div class="wrap about">
-        <h2 class="h2">{t.about.title}</h2>
-        <div class="about__body prose">
-          <p class="about__uvp">{t.uvp}</p>
-          <p>{t.about.p1}</p>
-          <p>{t.about.p2}</p>
-          <p>{t.about.p4}</p>
-          <p class="about__hobbies"><strong>{t.about.hobbies_title}:</strong> {t.about.hobbies.join(', ').toLowerCase()}</p>
-        </div>
-        <div class="about__photos">
-          <Image src={hall} alt="" widths={[480, 800]} sizes="(min-width: 960px) 30vw, 90vw" />
-          <Image src={talk} alt="" widths={[480, 800]} sizes="(min-width: 960px) 30vw, 90vw" />
+          <div class="hud__ctl" role="group" aria-label={t.hero.roadGo} hidden>
+            {t.hero.milestones.map((m, i) => (
+              <button type="button" class="chip" data-go={i} aria-pressed={i === 0 ? 'true' : 'false'}>{m.year}</button>
+            ))}
+            <button type="button" class="hud__play" data-toggle data-run="false" aria-label={t.hero.roadPlay} data-play={t.hero.roadPlay} data-pause={t.hero.roadPause}>
+              <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14" /><path d="M15 5v14" /></svg>
+              <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>
+            </button>
+          </div>
+          <p class="sr-only" aria-live="polite" data-hud-status></p>
         </div>
       </div>
     </section>
 
-    <!-- Road timeline: the signature element -->
-    <section class="road-section" aria-labelledby="road-title">
-      <div class="wrap road-head">
-        <h2 id="road-title" class="h2">{t.about.timeline_title}</h2>
-        <p class="muted road-hint">{u.roadHint}</p>
-      </div>
-      <div class="road-scroll" tabindex="0" role="region" aria-labelledby="road-title">
-        <ol class="road">
-          {t.timeline.map((m) => (
-            <li class="road__stop">
-              <span class="road__year">{m.year.replace('-', '–')}</span>
-              <span class="road__post" aria-hidden="true"></span>
-              <p class="road__text">{m.text}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-
-    <!-- Expertise -->
-    <section id="expertise" class="section">
+    <!-- What runs today -->
+    <section id="now" class="section section--plate">
       <div class="wrap">
         <div class="section__head">
-          <h2 class="h2">{t.expertise.title}</h2>
-          <p class="section__sub">{t.expertise.subtitle}</p>
+          <h2 class="h2">{t.now.title}</h2>
+          <p class="section__sub">{t.now.subtitle}</p>
         </div>
-        <ul class="expertise">
-          {t.expertise.items.map((it) => (
-            <li>
-              <Icon name={it.icon} size={26} class="expertise__icon" />
-              <h3 class="h3">{it.title}</h3>
-              <p>{it.desc}</p>
-            </li>
+        <ul class="now">
+          {t.now.items.map((it) => (
+            <li><h3 class="h3">{it.title}</h3><p>{it.desc}</p></li>
           ))}
         </ul>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section id="projects" class="section section--plate">
+    <!-- Expertise: six directions on a gear gate -->
+    <section id="expertise" class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="h2">{t.expertise.title}</h2>
+          <p class="section__sub" data-gear-hint hidden>{t.expertise.hint}</p>
+        </div>
+        <div class="gearbox" data-gearbox data-col="0" data-row="u">
+          <div class="gate" role="group" aria-label={u.gate}>
+            <span class="gate__slot gate__slot--1" aria-hidden="true"></span>
+            <span class="gate__slot gate__slot--2" aria-hidden="true"></span>
+            <span class="gate__slot gate__slot--3" aria-hidden="true"></span>
+            <span class="gate__slot gate__slot--h" aria-hidden="true"></span>
+            {t.expertise.gears.map((g, i) => (
+              <button type="button" class={`gate__btn gate__btn--${i}`} data-shift={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span class="gate__num">{i + 1}</span>{' '}{g.label}
+              </button>
+            ))}
+            <span class="knob-x" aria-hidden="true"><span class="knob-y"></span></span>
+          </div>
+          <div class="gear-panes">
+            {t.expertise.gears.map((g, i) => (
+              <article class:list={['gear-pane', i === 0 && 'is-on']} data-pane>
+                <h3 class="gear-pane__title">{g.title}</h3>
+                <p>{g.desc}</p>
+              </article>
+            ))}
+            <a class="btn btn--go" href="#contact">{t.hero.cta}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section section--plate">
+      <div class="wrap">
+        <div class="section__head"><h2 class="h2">{t.about.title}</h2></div>
+        <div class="about">
+          <div>
+            <p class="about__lead">{t.about.lead}</p>
+            <a class="src about__src" href={t.about.leadLink.href} target="_blank" rel="noopener">{t.about.leadLink.label} <Icon name="external" size={15} /></a>
+            <p class="about__question">{t.about.question}</p>
+            <div class="about__body prose">
+              <p>{t.about.p1}</p>
+              <p>{t.about.p2}</p>
+              <p>{t.about.p3}</p>
+              <p>{t.about.p4}</p>
+            </div>
+          </div>
+          <div class="about__photos">
+            <figure data-drift="18"><Image src={hall} alt="" widths={[480, 800]} sizes="(min-width: 960px) 34vw, 45vw" /></figure>
+            <figure data-drift="46"><Image src={talk} alt="" widths={[480, 800]} sizes="(min-width: 960px) 26vw, 45vw" /></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline: the same road, driven by the page scroll -->
+    <section id="timeline" class="section section--night tl" data-timeline aria-labelledby="tl-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="tl-title" class="h2">{t.about.timeline_title}</h2>
+          <p class="section__sub" data-tl-hint hidden>{u.timelineHint}</p>
+        </div>
+        <div class="tl__grid">
+          <div class="tl__scene">
+            <Road3d years={t.timeline.map((m) => m.year.split('-')[0])} />
+          </div>
+          <ol class="tl__list">
+            {t.timeline.map((m) => (
+              <li class="tl__stop" data-stop>
+                <span class="tl__year">{m.year.replace('-', '–')}</span>
+                <p>{m.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="projects" class="section">
       <div class="wrap">
         <div class="section__head">
           <h2 class="h2">{t.projects.title}</h2>
           <p class="section__sub">{t.projects.subtitle}</p>
         </div>
-        <ul class="ledger">
+        <div class="ledger">
           {t.projects.items.map((p) => (
-            <li class="ledger__row">
-              <div class="ledger__logo">
-                {p.logo === 'latwo' ? (
-                  <span class="latwo-tile" aria-hidden="true">Latwo</span>
-                ) : (
-                  <Image src={logos[p.logo]} alt="" width={144} height={144} fit="contain" background="#ffffff" />
+            <details class="ledger__row opens" open={p.current}>
+              <summary>
+                <span class="ledger__logo">
+                  {p.logo === 'latwo' ? (
+                    <span class="ledger__tile ledger__tile--latwo" aria-hidden="true">Latwo</span>
+                  ) : logos[p.logo] ? (
+                    <Image src={logos[p.logo]} alt="" width={144} height={144} fit="contain" background="#ffffff" />
+                  ) : (
+                    <span class="ledger__tile" aria-hidden="true"><Icon name="lock" size={22} /></span>
+                  )}
+                </span>
+                <h3 class="h3">{p.name}</h3>
+                <span class="ledger__role">{p.role}</span>
+                {p.period && <span class="ledger__period">{p.period}</span>}
+                <Icon name="plus" size={22} class="opens__toggle" />
+              </summary>
+              <div class="ledger__more">
+                <p>{p.desc}</p>
+                {p.link && (
+                  <a class="src" href={p.link} target="_blank" rel="noopener">{host(p.link)} <Icon name="external" size={15} /></a>
                 )}
               </div>
-              <div class="ledger__main">
-                <h3 class="h3">{p.name}</h3>
-                <p class="ledger__role">{p.role}</p>
-              </div>
-              <p class="ledger__period">{p.period}</p>
-              <p class="ledger__desc">{p.desc}</p>
-              <a class="ledger__link" href={p.link} target="_blank" rel="noopener">
-                {host(p.link)} <Icon name="external" size={16} />
-              </a>
-            </li>
+            </details>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
 
     <!-- Case studies -->
-    <section id="cases" class="section">
+    <section id="cases" class="section section--plate">
       <div class="wrap">
         <div class="section__head">
           <h2 class="h2">{t.caseStudies.title}</h2>
@@ -224,11 +314,11 @@ const jsonLd = [
         </div>
         <div class="cases">
           {t.caseStudies.items.map((c, i) => (
-            <details class="case" open={i === 0}>
+            <details class="case opens" open={i === 0}>
               <summary>
                 <span class="case__name">{c.name}</span>
                 <span class="case__meta">{c.role}<br />{c.period}</span>
-                <Icon name="plus" size={22} class="case__toggle" />
+                <Icon name="plus" size={22} class="opens__toggle" />
               </summary>
               <ul class="case__results">
                 {c.results.map((r) => <li>{r}</li>)}
@@ -239,49 +329,22 @@ const jsonLd = [
       </div>
     </section>
 
-    <!-- Media -->
-    <section id="media" class="section section--plate">
+    <!-- Recommendations: a strip you can drag -->
+    <section id="testimonials" class="section">
       <div class="wrap">
-        <div class="section__head">
-          <h2 class="h2">{t.media.title}</h2>
-          <p class="section__sub">{t.media.subtitle}</p>
-        </div>
-        <div class="quotes">
-          {t.media.quotes.map((q) => (
-            <figure class="quote">
-              <blockquote><p>{q.text}</p></blockquote>
-              <figcaption>
-                <a href={q.link} target="_blank" rel="noopener">{u.read} {q.source} <Icon name="external" size={15} /></a>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <div class="media__more">
-          <figure class="media__photo">
-            <Image src={dynamics} alt="" widths={[480, 900]} sizes="(min-width: 960px) 40vw, 90vw" />
-          </figure>
+        <div class="section__head section__head--row">
           <div>
-            <h3 class="h3">{u.outlets}</h3>
-            <ul class="outlets">{t.media.logos.map((l) => <li>{l}</li>)}</ul>
-            <dl class="channels">
-              {Object.values(t.media.categories).map((c) => {
-                const [k, ...rest] = c.split(' — ');
-                return <div><dt>{k}</dt><dd>{rest.join(' — ')}</dd></div>;
-              })}
-            </dl>
+            <h2 class="h2">{t.testimonials.title}</h2>
+            <p class="section__sub" style="margin-top:0.875rem"><a href={linkedin} target="_blank" rel="noopener">{t.testimonials.note}</a></p>
+          </div>
+          <div class="strip__ctl" data-strip-ctl hidden>
+            <button type="button" class="round" data-strip-prev aria-label={u.prev}><Icon name="arrowLeft" size={20} /></button>
+            <button type="button" class="round" data-strip-next aria-label={u.next}><Icon name="arrowRight" size={20} /></button>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section id="testimonials" class="section">
-      <div class="wrap">
-        <div class="section__head">
-          <h2 class="h2">{t.testimonials.title}</h2>
-          <p class="section__sub">{t.testimonials.subtitle}</p>
-        </div>
-        <ul class="refs">
+      <div class="strip" data-strip tabindex="0" role="region" aria-label={t.testimonials.title}>
+        <ul class="strip__track">
           {t.testimonials.items.map((r) => (
             <li class="ref">
               <blockquote><p>{r.quote}</p></blockquote>
@@ -299,13 +362,111 @@ const jsonLd = [
       </div>
     </section>
 
+    <!-- What the data shows -->
+    <section id="data" class="section section--plate">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="h2">{t.data.title}</h2>
+          <p class="section__sub">{t.data.subtitle}</p>
+        </div>
+        <ul class="data">
+          {t.data.items.map((d) => (
+            <li data-reveal>
+              <div>
+                <p class="data__figure"><span data-count={d.value} data-decimals={d.decimals}>{d.figure}</span></p>
+                <figure class="chart">
+                  {d.chart.type === 'merge' && (
+                    <div class="chart__merge" aria-hidden="true">
+                      <div class="chart__dots">{Array.from({ length: d.chart.count ?? 0 }, (_, i) => <i style={`--i:${i}`}></i>)}</div>
+                      <span class="chart__brace" style="--d:0.7s"></span>
+                    </div>
+                  )}
+                  {d.chart.type === 'bars' && (
+                    <div class="chart__bars">
+                      {(d.chart.bars ?? []).map((b, i, all) => (
+                        <div class="chart__bar">
+                          <span>{b.label}</span><b>{b.text}</b>
+                          <span aria-hidden="true" style={`width:${((b.value / Math.max(...all.map((x) => x.value))) * 100).toFixed(1)}%;--d:${(0.25 + i * 0.18).toFixed(2)}s`}></span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {d.chart.type === 'share' && (
+                    <div class="chart__share" aria-hidden="true"><i style={`width:${(((d.chart.part ?? 0) / (d.chart.total ?? 1)) * 100).toFixed(2)}%`}></i></div>
+                  )}
+                  <figcaption>{d.chart.caption}</figcaption>
+                </figure>
+              </div>
+              <div class="data__text">
+                <h3 class="h3">{d.title}</h3>
+                <p>{d.body}</p>
+                <a class="src" href={d.href} target="_blank" rel="noopener">{d.source} <Icon name="external" size={15} /></a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Media and talks -->
+    <section id="media" class="section">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="h2">{t.media.title}</h2>
+          <p class="section__sub">{t.media.subtitle}</p>
+        </div>
+        <div class="quotes">
+          {t.media.quotes.map((q) => (
+            <figure class="quote">
+              <blockquote><p>{q.text}</p></blockquote>
+              <figcaption>
+                <a class="src" href={q.link} target="_blank" rel="noopener">{u.read} {q.source} <Icon name="external" size={15} /></a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="outlets-block">
+          <h3 class="h3">{u.outlets}</h3>
+          <div class="loop" tabindex="0" role="group" aria-label={u.outlets}>
+            <ul class="outlets">{t.media.logos.map((l) => <li>{l}</li>)}</ul>
+            <ul class="outlets" aria-hidden="true">{t.media.logos.map((l) => <li>{l}</li>)}</ul>
+          </div>
+          <dl class="channels">
+            {Object.values(t.media.categories).map((c) => {
+              const [k, ...rest] = c.split(' — ');
+              return <div><dt>{k}</dt><dd>{rest.join(' — ')}</dd></div>;
+            })}
+          </dl>
+        </div>
+        <div class="media__more">
+          <figure class="frame">
+            <Image src={dynamics} alt="" widths={[480, 900]} sizes="(min-width: 960px) 40vw, 90vw" />
+          </figure>
+          <div class="topics">
+            <h3 class="h3">{t.media.topics.title}</h3>
+            <ul>{t.media.topics.items.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        </div>
+        <div class="bio">
+          <h3 class="h3">{t.media.bio.title}</h3>
+          <p data-bio>{t.media.bio.text}</p>
+          <div class="bio__row">
+            <button type="button" class="btn btn--ghost" data-copy-bio data-done={u.copied} data-fail={u.copyError} hidden>
+              <Icon name="copy" size={18} /> {u.copyBio}
+            </button>
+            <span class="bio__state" role="status" data-copy-state></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Civic -->
     <section id="civic" class="section section--plate">
       <div class="wrap civic">
-        <div>
+        <div class="civic__intro">
           <h2 class="h2">{t.civic.title}</h2>
           <p class="section__sub">{t.civic.subtitle}</p>
-          <figure class="civic__photo">
+          <figure class="frame civic__photo" data-depth>
             <Image src={zaporozhets} alt={t.civic.items[0].title} widths={[400, 800]} sizes="(min-width: 960px) 36vw, 90vw" />
           </figure>
         </div>
@@ -317,7 +478,7 @@ const jsonLd = [
       </div>
     </section>
 
-    <!-- Education & skills -->
+    <!-- Education -->
     <section id="education" class="section">
       <div class="wrap duo">
         <div>
@@ -331,54 +492,78 @@ const jsonLd = [
               </li>
             ))}
           </ol>
+          <p class="langline"><strong>{t.education.languages.name}:</strong>{t.education.languages.items.join(', ')}</p>
         </div>
-        <div>
-          <h2 class="h2">{t.skills.title}</h2>
-          <dl class="skills">
-            {t.skills.categories.map((c) => (
-              <div><dt>{c.name}</dt><dd>{c.items.join(', ')}</dd></div>
+        <figure class="duo__photo">
+          <Image src={workshop} alt="" widths={[480, 900]} sizes="(min-width: 960px) 40vw, 90vw" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Outside work -->
+    <section id="offwork" class="section section--plate">
+      <div class="wrap">
+        <div class="section__head"><h2 class="h2">{t.offwork.title}</h2></div>
+        <div class="off">
+          <div data-reveal>
+            <svg class="tree" viewBox="0 0 312 160" aria-hidden="true">
+              {tree.links.map((l) => <path d={l.d} pathLength="1" style={`--g:${l.g - 1}`} />)}
+              {tree.nodes.map((n) => <rect x={n.x - 4} y={n.y - 4} width="8" height="8" style={`--g:${Math.max(n.g - 1, 0)}`} />)}
+            </svg>
+            <h3 class="h3">{t.offwork.items[0].title}</h3>
+            <p>{t.offwork.items[0].body}</p>
+            {t.offwork.items[0].href && (
+              <a class="src" href={t.offwork.items[0].href} target="_blank" rel="noopener">{u.archive} <Icon name="external" size={15} /></a>
+            )}
+          </div>
+          <ul class="off__side">
+            {t.offwork.items.slice(1).map((it) => (
+              <li><h3 class="h3">{it.title}</h3><p>{it.body}</p></li>
             ))}
-          </dl>
-          <figure class="skills__photo">
-            <Image src={workshop} alt="" widths={[480, 900]} sizes="(min-width: 960px) 40vw, 90vw" />
-          </figure>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- LATWO -->
-    <section id="latwo" class="section section--asphalt">
-      <div class="wrap latwo">
-        <div>
-          <h2 class="h2">{t.latwo.title}</h2>
-          <p class="latwo__desc">{t.latwo.description}</p>
-          <p class="latwo__mission"><strong>{t.latwo.missionLabel}.</strong> {t.latwo.mission}</p>
-          <a class="btn btn--marking" href="https://latwo.eu" target="_blank" rel="noopener">{t.latwo.cta}</a>
-        </div>
-        <ul class="latwo__services">
-          {t.latwo.services.map((s) => <li><h3 class="h3">{s.title}</h3><p>{s.desc}</p></li>)}
+    <!-- Where to go with what -->
+    <section id="where" class="section section--night">
+      <div class="wrap">
+        <div class="section__head"><h2 class="h2">{t.where.title}</h2></div>
+        <ul class="where">
+          {t.where.items.map((w) => (
+            <li data-magnet>
+              <h3 class="h3">{w.title}</h3>
+              <p>{w.desc}</p>
+              {w.href.startsWith('#') ? (
+                <a class="btn btn--go" href={w.href}>{w.cta}</a>
+              ) : (
+                <a class="btn btn--ghost" href={w.href} target="_blank" rel="noopener">{w.cta} <Icon name="external" size={16} /></a>
+              )}
+            </li>
+          ))}
         </ul>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section section--asphalt contact-section">
+    <section id="contact" class="section section--night contact-section">
+      <div class="lane" aria-hidden="true"></div>
       <div class="wrap contact">
         <div>
           <h2 class="h2 contact__title">{t.contact.title}</h2>
           <p class="contact__sub">{t.contact.subtitle}</p>
         </div>
         <div class="contact__ways">
-          <a class="contact__way" href={tel}>
-            <Icon name="phone" size={22} />
-            <span><small>{u.call}</small>{site.phoneFormatted}</span>
-          </a>
           {site.email && (
             <a class="contact__way" href={`mailto:${site.email}`}>
               <Icon name="mail" size={22} />
               <span><small>{u.write}</small>{site.email}</span>
             </a>
           )}
+          <a class="contact__way" href={tel}>
+            <Icon name="phone" size={22} />
+            <span><small>{u.call}</small>{site.phoneFormatted}</span>
+          </a>
           <ul class="socials" aria-label={t.contact.socialLabel}>
             {site.socials.map((s) => (
               <li><a href={s.href} target="_blank" rel="noopener"><Icon name={s.id} size={20} /> {s.label}</a></li>
@@ -395,4 +580,8 @@ const jsonLd = [
       <a href="#main">{u.back}</a>
     </div>
   </footer>
+
+  <script>
+    import '../scripts/main';
+  </script>
 </Base>

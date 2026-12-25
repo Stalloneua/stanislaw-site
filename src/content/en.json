@@ -2,45 +2,71 @@
   "nav": {
     "about": "About",
     "expertise": "Expertise",
-    "projects": "Projects",
+    "projects": "Experience",
     "education": "Education",
-    "skills": "Skills",
-    "caseStudies": "Case Studies",
-    "civic": "Civic Activity",
+    "caseStudies": "Case studies",
+    "civic": "Civic activity",
     "media": "Media",
     "testimonials": "Testimonials",
-    "latwo": "LATWO",
     "contact": "Contact"
   },
   "hero": {
-    "tagline": "Expert & Consultant",
     "title": "Stanislav Buchatskyi",
-    "subtitle": "Strategic Leader. AI Architect. Automotive Expert.",
-    "description": "Founder of the Automotive Market Research Institute (AMRI) and Co-Founder of LATWO agency. Built the #1 automotive analytics center in Ukraine from scratch. 3 software products built from zero. 200+ media mentions. 10+ years in the automotive industry, software development, AI products, legislation, and international partnerships.",
-    "cta": "Get in Touch",
-    "cta_secondary": "Learn More",
-    "follow": "Follow",
-    "badge": "years expert"
-  },
-  "stats": {
-    "mentions": "media mentions",
-    "media": "media partners",
-    "experience": "years experience",
-    "markets": "markets: UA, PL, CEE"
+    "cta": "Write to me",
+    "cta_secondary": "What I’ve built",
+    "role": "I build AI systems for the car business. I know the market from data.",
+    "sub": "Co-owner of LATWO, founder of the Automotive Market Research Institute",
+    "facts": [
+      "3 companies run on my systems every day",
+      "Own car-market data since 2020",
+      "200+ media mentions",
+      "Ukraine, Poland, CEE"
+    ],
+    "milestones": [
+      {
+        "year": "2014",
+        "text": "Started civic work: campaigns for an affordable car market."
+      },
+      {
+        "year": "2017",
+        "text": "The “Mykola Zaporozhets” project: millions of views and changes in the law."
+      },
+      {
+        "year": "2020",
+        "text": "Founded the Automotive Market Research Institute."
+      },
+      {
+        "year": "2023",
+        "text": "Dilizy.ai: joined as a business analyst, later led the company."
+      },
+      {
+        "year": "2025",
+        "text": "Co-founded LATWO."
+      },
+      {
+        "year": "2026",
+        "text": "Focus on LATWO and the Institute."
+      }
+    ],
+    "roadGo": "Drive to a year",
+    "roadPause": "Pause the road",
+    "roadPlay": "Drive on",
+    "photoAlt": "Portrait of Stanislav Buchatskyi"
   },
   "about": {
     "sectionTag": "Biography",
-    "title": "About Me",
+    "title": "About me",
     "p1": "My journey is a story of how passion for cars and belief in the power of data can transform an entire industry. It all started in 2014 with civic activism and the fight for a civilized used car market in Ukraine.",
     "p2": "In 2016–2017, I became one of the initiators of the \"Mykola Zaporozhets\" project — a media phenomenon with millions of views that directly led to legislative changes. After that, I founded the \"Accessible Auto\" civic organization (2017–2020), which continued the fight for import liberalization and opened Ukrainians' access to quality cars from abroad.",
     "p3": "In 2020, I founded the Automotive Market Research Institute (AMRI) — built the project from scratch, from idea and concept to the most well-known automotive analytics center in Ukraine. AMRI became the #1 source of analytics for thousands of companies, government agencies, and 120+ media. In 2025, I became Co-Founder of LATWO — a next-generation AI consulting agency.",
     "p4": "Today I combine deep industry expertise with practical experience in SaaS product development and AI implementation. Through active networking, I have built a wide network of professional contacts in Ukraine and abroad — from car dealers to international analytics companies. My mission is to help entrepreneurs build systematic businesses and look confidently into the future.",
-    "timeline_title": "Key Milestones",
-    "hobbies_title": "Hobbies",
-    "hobbies": [
-      "Retro cars",
-      "Genealogy"
-    ]
+    "timeline_title": "Key milestones",
+    "lead": "I design CRMs, AI agents and automations that companies importing, selling and delivering cars use every day. In 2020 I founded the Automotive Market Research Institute: the National Bank of Ukraine and the Accounting Chamber cite its data. Co-owner of LATWO.",
+    "leadLink": {
+      "label": "Where the Institute’s data has been used",
+      "href": "https://eauto.org.ua/about"
+    },
+    "question": "Why does the same used car cost so much more on one side of a border?"
   },
   "timeline": [
     {
@@ -98,53 +124,54 @@
   ],
   "expertise": {
     "sectionTag": "What I do",
-    "title": "Areas of Expertise",
-    "subtitle": "How I can help your business",
-    "items": [
+    "title": "Areas of expertise",
+    "hint": "Six directions. Shift the gear.",
+    "gears": [
       {
-        "icon": "chart",
-        "title": "Analytics & Big Data",
-        "desc": "Deep market trend analysis, price monitoring, and competitive landscape analysis. Tableau, Market Modeling, Big Data infrastructure."
+        "label": "Market data",
+        "title": "Market data and analytics",
+        "desc": "Prices, demand and competitors on Ukraine’s car market. The Institute’s own data since 2020."
       },
       {
-        "icon": "briefcase",
-        "title": "Strategic Consulting",
-        "desc": "Business model development from scratch, strategic planning, UA/PL markets. Full cycle from needs discovery to scaling."
+        "label": "Strategy",
+        "title": "Strategy",
+        "desc": "Business models from scratch and entry into the Ukrainian and Polish markets."
       },
       {
-        "icon": "robot",
-        "title": "AI & Automation",
-        "desc": "LLM Orchestration, AI Agents, Prompt Engineering. CX automation, AI consulting. Three stages of transformation: Diagnostics → AI Strategy → Implementation."
+        "label": "AI",
+        "title": "AI and automation",
+        "desc": "AI agents and process automation: diagnosis, strategy, rollout."
       },
       {
-        "icon": "code",
-        "title": "Product & SaaS",
-        "desc": "Agile/Scrum, PWA, Microservices, ERP/CRM, DMS/SMS. Dilizy.ai — automotive SaaS ecosystem with full development cycle."
+        "label": "Product",
+        "title": "Product and SaaS",
+        "desc": "CRM, ERP and DMS for the car business: from business logic to launch."
       },
       {
-        "icon": "megaphone",
-        "title": "Public Activity",
-        "desc": "Speaking at AUTO.RIA conferences, auto camps. Live comments on Radio NV, 1+1, ICTV, Kyiv24, Suspilne, National Marathon. Author blogs for Forbes, WardsAuto, Wired, Avtotsentr and others."
+        "label": "Public work",
+        "title": "Public work",
+        "desc": "Conference talks, live commentary, columns for Forbes Ukraine and WardsAuto."
       },
       {
-        "icon": "globe",
-        "title": "International Partnerships",
-        "desc": "Partnerships with IBRM Samar (Poland), Cebia (Czech Republic), Lectura, Auto1, BCA. AI training for Exleasingcar. Building strategic partner networks in the EU."
+        "label": "Partnerships",
+        "title": "International partnerships",
+        "desc": "IBRM Samar in Poland, Cebia in Czechia, Lectura, Auto1, BCA."
       }
     ]
   },
   "projects": {
     "sectionTag": "Ecosystem",
-    "title": "Projects",
-    "subtitle": "Ecosystem of products and initiatives",
+    "title": "Experience and projects",
+    "subtitle": "Companies and initiatives I’ve worked with",
     "items": [
       {
-        "name": "Dilizy.ai",
-        "role": "Senior BA → Product Owner → CEO",
-        "period": "May 2023 — March 2026",
-        "desc": "Ukraine's first AI platform for automotive business. Ecosystem with DMS, SMS, PWA, BigData modules. Strategic development and scaling in Poland and CEE markets.",
-        "link": "https://dilizy.ai",
-        "logo": "dilizy"
+        "name": "LATWO",
+        "role": "Co-Founder",
+        "period": "2025 — present",
+        "desc": "AI consulting agency. Helping entrepreneurs transition from chaos to system — building predictable, scalable businesses with AI and automation.",
+        "link": "https://latwo.eu",
+        "logo": "latwo",
+        "current": true
       },
       {
         "name": "AMRI (Automotive Market Research Institute)",
@@ -152,15 +179,17 @@
         "period": "2020 — present",
         "desc": "Built from scratch — from idea and concept to the #1 automotive analytics center in Ukraine. The most well-known data source for government agencies, international partners, car dealers and 120+ media.",
         "link": "https://eauto.org.ua",
-        "logo": "amri"
+        "logo": "amri",
+        "current": true
       },
       {
-        "name": "LATWO",
-        "role": "Co-Founder",
-        "period": "2025 — present",
-        "desc": "AI consulting agency. Helping entrepreneurs transition from chaos to system — building predictable, scalable businesses with AI and automation.",
-        "link": "https://latwo.eu",
-        "logo": "latwo"
+        "name": "Dilizy.ai",
+        "role": "Senior BA → Product Owner → CEO",
+        "period": "May 2023 — March 2026",
+        "desc": "Ukraine's first AI platform for automotive business. Ecosystem with DMS, SMS, PWA, BigData modules. Strategic development and scaling in Poland and CEE markets.",
+        "link": "https://dilizy.ai",
+        "logo": "dilizy",
+        "current": false
       },
       {
         "name": "West Auto Hub",
@@ -168,7 +197,8 @@
         "period": "2017 — 2024",
         "desc": "Multi-tasking role: implemented analytics, built marketing from scratch, appeared in videos and created content. Developed certification software from scratch, worked on the Webex24 system. Built management dashboards and performance campaigns.",
         "link": "https://wah.ua",
-        "logo": "wah"
+        "logo": "wah",
+        "current": false
       },
       {
         "name": "Staretro",
@@ -176,7 +206,17 @@
         "period": "2024 — present",
         "desc": "Retro car company. In 2020, imported the first car as a historical value in Ukraine — this became the starting point for building a business around retro cars.",
         "link": "https://staretro.com",
-        "logo": "staretro"
+        "logo": "staretro",
+        "current": true
+      },
+      {
+        "name": "Classic Car Guild",
+        "role": "Co-Founder",
+        "period": "",
+        "desc": "An NGO. I look after international relations and partnerships.",
+        "link": "https://www.classicauto.org.ua/",
+        "logo": "guild",
+        "current": true
       },
       {
         "name": "IBRM Samar (Poland)",
@@ -184,7 +224,8 @@
         "period": "2022 — 2023",
         "desc": "Analytics and expertise on the Ukrainian automotive market for Polish and international clients. Joint CEE market research.",
         "link": "https://samar.pl",
-        "logo": "samar"
+        "logo": "samar",
+        "current": false
       },
       {
         "name": "Cebia (Czech Republic)",
@@ -192,7 +233,8 @@
         "period": "2021 — 2023",
         "desc": "Adapted Cebia product for the Ukrainian market: analyzed local specifics, data sources, competitive landscape and user needs. Strategic recommendations for platform launch and scaling. Finding relevant contacts, partners and opportunities.",
         "link": "https://cebia.cz",
-        "logo": "cebia"
+        "logo": "cebia",
+        "current": false
       },
       {
         "name": "Lectura (Germany)",
@@ -200,7 +242,17 @@
         "period": "2021 — 2023",
         "desc": "Strategic consulting on adapting the Lectura platform to CEE markets. Media consulting, positioning and communications at the intersection of automotive data and international markets.",
         "link": "https://lectura.de",
-        "logo": "lectura"
+        "logo": "lectura",
+        "current": false
+      },
+      {
+        "name": "International automotive group",
+        "role": "Consultant",
+        "period": "",
+        "desc": "Advised on Ukraine’s car market. Details under NDA.",
+        "link": "",
+        "logo": "nda",
+        "current": false
       }
     ]
   },
@@ -227,73 +279,19 @@
         "school": "Lviv Polytechnic National University",
         "details": "Specialist and Master's degree in Architecture"
       }
-    ]
-  },
-  "skills": {
-    "sectionTag": "Competencies",
-    "title": "Skills",
-    "subtitle": "Technical, analytical and management competencies",
-    "categories": [
-      {
-        "name": "AI",
-        "items": [
-          "LLM Orchestration",
-          "AI Agents",
-          "Prompt Engineering",
-          "BPA Manus",
-          "Vibe Coding"
-        ]
-      },
-      {
-        "name": "Analytics",
-        "items": [
-          "Tableau",
-          "Big Data",
-          "Market Modeling",
-          "Data Analysis"
-        ]
-      },
-      {
-        "name": "Product",
-        "items": [
-          "Agile/Scrum",
-          "PWA",
-          "Microservices",
-          "ERP/CRM",
-          "DMS/SMS"
-        ]
-      },
-      {
-        "name": "Strategy",
-        "items": [
-          "Business Models",
-          "UA/PL Markets",
-          "Strategic Partnerships",
-          "GTM Strategy"
-        ]
-      },
-      {
-        "name": "Media",
-        "items": [
-          "Public Speaking",
-          "Video Interviews",
-          "Author Blogs",
-          "Conferences"
-        ]
-      },
-      {
-        "name": "Languages",
-        "items": [
-          "Ukrainian (Native)",
-          "Polish (Fluent)",
-          "English (B2)"
-        ]
-      }
-    ]
+    ],
+    "languages": {
+      "name": "Languages",
+      "items": [
+        "Ukrainian (Native)",
+        "Polish (Fluent)",
+        "English (B2)"
+      ]
+    }
   },
   "caseStudies": {
     "sectionTag": "Case Studies",
-    "title": "Case Studies",
+    "title": "Case studies",
     "subtitle": "Real-world projects and results",
     "items": [
       {
@@ -340,7 +338,7 @@
   },
   "civic": {
     "sectionTag": "Advocacy",
-    "title": "Civic Activity",
+    "title": "Civic activity",
     "subtitle": "Advocacy for change and legislation",
     "items": [
       {
@@ -367,7 +365,7 @@
   },
   "media": {
     "sectionTag": "Press & Media",
-    "title": "Media & Public Activity",
+    "title": "Media and talks",
     "subtitle": "Most cited automotive expert in Ukraine",
     "quotes": [
       {
@@ -418,42 +416,25 @@
       "speeches": "Public Speaking — AUTO.RIA conferences, auto camps, webinars, AI transformation forums",
       "tv": "TV & Radio — 1+1, ICTV, Kyiv24, Suspilne, National Marathon, Radio NV, Hromadske Radio, Polskie Radio 24",
       "blogs": "Author Blogs — Forbes, WardsAuto, Wired, Avtotsentr, Auto.ria, 24 Kanal, lb.ua etc."
+    },
+    "topics": {
+      "title": "Speaking topics",
+      "items": [
+        "A newsroom without people. How Ukraine’s first fully autonomous car news outlet works.",
+        "A salesperson replied. Did the buyer get a quote? Using AI to review sales conversations.",
+        "No ready-made service fits. How a company can build its own product with AI.",
+        "What Ukrainians buy and how to interpret vehicle registrations, imports and resales.",
+        "How a civic movement changed the law. The story of Mykola Zaporozhets."
+      ]
+    },
+    "bio": {
+      "title": "Short speaker bio",
+      "text": "Stanislav Buchatskyi is an expert in bringing AI into the automotive business and Ukraine’s most cited car market expert. He co-owns the AI consultancy LATWO and is the founder and head of the Automotive Market Research Institute, the country’s No. 1 automotive analytics centre. He audits business processes and designs software, automations and AI agents. Until March 2026 he was CEO of Dilizy.ai, Ukraine’s first AI platform for the automotive business. An architect by training, he was one of the initiators of Mykola Zaporozhets, the campaign that led to changes in customs law. In 2020 he cleared the first car through Ukrainian customs as a historical treasure. He is a classic car and genealogy enthusiast."
     }
-  },
-  "latwo": {
-    "sectionTag": "Ecosystem",
-    "title": "LATWO — Consulting that works",
-    "subtitle": "Next-generation consulting ecosystem",
-    "description": "LATWO is not just an agency. It's a platform for entrepreneurs who want to build systematic businesses. We turn complexity into clarity, and ideas into measurable results.",
-    "mission": "Helping entrepreneurs transition from chaos to system — building predictable, manageable, scalable businesses that combine profit and values.",
-    "missionLabel": "Mission",
-    "cta": "Learn More about LATWO",
-    "services": [
-      {
-        "title": "Consulting Core",
-        "desc": "Strategy, systems, proof of concept"
-      },
-      {
-        "title": "Data & Analytics",
-        "desc": "BI, markets, KPIs, data-driven decisions"
-      },
-      {
-        "title": "AI & Automation",
-        "desc": "AI implementation and process automation"
-      },
-      {
-        "title": "Education & Events",
-        "desc": "Training, camps, public speaking"
-      },
-      {
-        "title": "Implementation",
-        "desc": "Engaging partners for full-cycle delivery"
-      }
-    ]
   },
   "contact": {
     "sectionTag": "Get in touch",
-    "title": "Let's Collaborate",
+    "title": "Let’s collaborate",
     "subtitle": "If you want to take your business to the next level, need expert consultation, or are looking for a speaker — write to me.",
     "form": {
       "name": "Your Name",
@@ -475,8 +456,7 @@
   },
   "testimonials": {
     "sectionTag": "Testimonials",
-    "title": "What People Say",
-    "subtitle": "Recommendations from colleagues and partners on LinkedIn",
+    "title": "What people I’ve worked with say",
     "items": [
       {
         "name": "Wojciech Drzewiecki",
@@ -544,10 +524,139 @@
         "avatar": null,
         "quote": "I highly recommend Stanislav as a highly qualified data analyst, automotive market expert and strategic business development specialist. His ability to analyze projects in detail makes him an indispensable resource."
       }
-    ]
+    ],
+    "note": "Recommendations from my LinkedIn profile"
   },
   "footer": {
     "rights": "All rights reserved."
   },
-  "uvp": "Systematic business architect: I don't just manage products — I create ecosystems where marketing, IT and operations work as a single mechanism, powered by artificial intelligence."
+  "now": {
+    "title": "What runs today",
+    "subtitle": "Systems I designed that work every day.",
+    "items": [
+      {
+        "title": "A platform for car importers and logistics companies",
+        "desc": "CRM, messenger chats, logistics, customs documents, an import calculator. Runs in three companies."
+      },
+      {
+        "title": "An AI assistant for the team",
+        "desc": "Understands plain language in Telegram, acts in the CRM, and asks for confirmation before risky actions."
+      },
+      {
+        "title": "A catalogue of cars from around the world",
+        "desc": "Lots from auctions and marketplaces in China, the USA and Korea in one place, with the full price calculated."
+      },
+      {
+        "title": "An autonomous automotive media outlet",
+        "desc": "Finds news, writes in Ukrainian, translates into Polish and English, builds charts and publishes. No newsroom."
+      },
+      {
+        "title": "Ukraine’s car-market data",
+        "desc": "Registrations and listings, plus the open Automarket Live dashboard."
+      }
+    ]
+  },
+  "data": {
+    "title": "What the data shows",
+    "subtitle": "Three studies by the Institute. One figure in each.",
+    "items": [
+      {
+        "figure": "13",
+        "value": 13,
+        "decimals": 0,
+        "title": "One buyer or thirteen?",
+        "body": "If you sell software to car dealers, it’s easy to count one group thirteen times. At the Institute, we matched 21,123 listings to 620 identifiable seller profiles. One dealer group accounted for 13 of them.",
+        "source": "Mapping Ukrainian dealer groups, October 2026",
+        "href": "https://eauto.org.ua/news/101241-hto-z-prodavciv-maye-naybilshe-ogoloshen-pro-vzhivani-avto",
+        "chart": {
+          "type": "merge",
+          "count": 13,
+          "caption": "13 profiles, one dealer group"
+        }
+      },
+      {
+        "figure": "25.7",
+        "value": 25.7,
+        "decimals": 1,
+        "title": "Where should an EV charging operator look first?",
+        "body": "Ternopil region recorded 25.7 first registrations of electric passenger cars per fast-charging location, compared with 7.9 for Kyiv city and the surrounding region combined. We matched January–August 2026 registrations against EVBOOST’s 21 October snapshot of sites rated at 40 kW or more.",
+        "source": "The Institute’s analysis using EVBOOST data, October 2026",
+        "href": "https://eauto.org.ua/news/101243-de-zaryadna-merezha-mozhe-ne-vstigati-za-elektromobilyami-pershiy-investiciyniy-zriz-ukrajini",
+        "chart": {
+          "type": "bars",
+          "caption": "First-time registrations of electric cars per fast-charging location",
+          "bars": [
+            {
+              "label": "Ternopil region",
+              "value": 25.7,
+              "text": "25.7"
+            },
+            {
+              "label": "Kyiv and its region",
+              "value": 7.9,
+              "text": "7.9"
+            }
+          ]
+        }
+      },
+      {
+        "figure": "2,588",
+        "value": 2588,
+        "decimals": 0,
+        "title": "Is every old car a classic?",
+        "body": "In September 2026, 2,588 cars built in 1995 or earlier appeared on AUTO.RIA. The median asking price was $1,300, and only 34 of them were listed at $10,000 or more. Age alone guarantees nothing: I look at the version, originality, condition and provenance.",
+        "source": "What makes an older car collectible, October 2026",
+        "href": "https://eauto.org.ua/news/101212-ne-kozhne-stare-avto-retro-shcho-prodavali-na-auto-ria-u-veresni",
+        "chart": {
+          "type": "share",
+          "part": 34,
+          "total": 2588,
+          "caption": "34 of 2,588 were listed at $10,000 or more"
+        }
+      }
+    ]
+  },
+  "offwork": {
+    "title": "Outside work",
+    "items": [
+      {
+        "title": "A family archive and Gemini",
+        "body": "I’m into genealogy. My ancestor’s personnel file is dozens of pages of old German handwriting from the days of Austria-Hungary. Translators would have charged over €5,000. I deciphered it with AI in a few days.",
+        "href": "https://latwo.eu/en/blog/decode-handwritten-text-with-ai-gemini"
+      },
+      {
+        "title": "Classic cars",
+        "body": "In a garage, a story starts with a chassis number. Sometimes finding out what’s behind it is as much fun as the car itself.",
+        "href": null
+      },
+      {
+        "title": "Travel",
+        "body": "More than 40 countries so far.",
+        "href": null
+      }
+    ]
+  },
+  "where": {
+    "title": "Where to go with what",
+    "items": [
+      {
+        "title": "Implementation in your company",
+        "desc": "Process audit, CRM, AI agents, team training.",
+        "cta": "LATWO website",
+        "href": "https://latwo.eu/en/"
+      },
+      {
+        "title": "Market data",
+        "desc": "Reports, statistics and the Automarket Live dashboard.",
+        "cta": "Institute website",
+        "href": "https://eauto.org.ua/"
+      },
+      {
+        "title": "A talk, a comment, a consultation",
+        "desc": "Write to me directly.",
+        "cta": "Write to me",
+        "href": "#contact"
+      }
+    ]
+  }
 }
