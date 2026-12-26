@@ -58,7 +58,7 @@
     "title": "About me",
     "p1": "My journey is a story of how passion for cars and belief in the power of data can transform an entire industry. It all started in 2014 with civic activism and the fight for a civilized used car market in Ukraine.",
     "p2": "In 2016–2017, I became one of the initiators of the \"Mykola Zaporozhets\" project — a media phenomenon with millions of views that directly led to legislative changes. After that, I founded the \"Accessible Auto\" civic organization (2017–2020), which continued the fight for import liberalization and opened Ukrainians' access to quality cars from abroad.",
-    "p3": "In 2020, I founded the Automotive Market Research Institute (AMRI) — built the project from scratch, from idea and concept to the most well-known automotive analytics center in Ukraine. AMRI became the #1 source of analytics for thousands of companies, government agencies, and 120+ media. In 2025, I became Co-Founder of LATWO — a next-generation AI consulting agency.",
+    "p3": "In 2020, I founded the Automotive Market Research Institute (AMRI) and built it from scratch, from idea and concept to an analytics centre whose data government bodies cite. Companies, government agencies and 120+ media outlets use AMRI analytics. In 2025, I became a co-founder of LATWO, an AI consulting agency.",
     "p4": "Today I combine deep industry expertise with practical experience in SaaS product development and AI implementation. Through active networking, I have built a wide network of professional contacts in Ukraine and abroad — from car dealers to international analytics companies. My mission is to help entrepreneurs build systematic businesses and look confidently into the future.",
     "timeline_title": "Key milestones",
     "lead": "I design CRMs, AI agents and automations that companies importing, selling and delivering cars use every day. In 2020 I founded the Automotive Market Research Institute: the National Bank of Ukraine and the Accounting Chamber cite its data. Co-owner of LATWO.",
@@ -168,7 +168,7 @@
         "name": "LATWO",
         "role": "Co-Founder",
         "period": "2025 — present",
-        "desc": "AI consulting agency. Helping entrepreneurs transition from chaos to system — building predictable, scalable businesses with AI and automation.",
+        "desc": "AI and software products for the automotive business: process audits, CRM, AI agents, integrations and team training.",
         "link": "https://latwo.eu",
         "logo": "latwo",
         "current": true
@@ -177,7 +177,7 @@
         "name": "AMRI (Automotive Market Research Institute)",
         "role": "Founder & CEO",
         "period": "2020 — present",
-        "desc": "Built from scratch — from idea and concept to the #1 automotive analytics center in Ukraine. The most well-known data source for government agencies, international partners, car dealers and 120+ media.",
+        "desc": "Built from scratch, from idea and concept to an analytics centre whose data the National Bank of Ukraine and the Accounting Chamber cite. A data source for government agencies, international partners, car dealers and 120+ media outlets.",
         "link": "https://eauto.org.ua",
         "logo": "amri",
         "current": true
@@ -186,7 +186,7 @@
         "name": "Dilizy.ai",
         "role": "Senior BA → Product Owner → CEO",
         "period": "May 2023 — March 2026",
-        "desc": "Ukraine's first AI platform for automotive business. Ecosystem with DMS, SMS, PWA, BigData modules. Strategic development and scaling in Poland and CEE markets.",
+        "desc": "An AI platform for the automotive business. Ecosystem with DMS, SMS, PWA, BigData modules. Strategic development and scaling in Poland and CEE markets.",
         "link": "https://dilizy.ai",
         "logo": "dilizy",
         "current": false
@@ -212,7 +212,7 @@
       {
         "name": "Classic Car Guild",
         "role": "Co-Founder",
-        "period": "",
+        "period": "2026 — present",
         "desc": "An NGO. I look after international relations and partnerships.",
         "link": "https://www.classicauto.org.ua/",
         "logo": "guild",
@@ -248,7 +248,7 @@
       {
         "name": "International automotive group",
         "role": "Consultant",
-        "period": "",
+        "period": "2026",
         "desc": "Advised on Ukraine’s car market. Details under NDA.",
         "link": "",
         "logo": "nda",
@@ -305,21 +305,25 @@
           "GTM strategy: successful product launch in Poland and Ukraine",
           "Built strategic partner network in the EU; adapted business model to EU standards",
           "Achieved 90% targeted leads in BigData campaigns"
-        ]
+        ],
+        "before": "Development was outsourced.",
+        "after": "An in-house team: costs down 40%, releases twice as fast."
       },
       {
         "name": "AMRI — Automotive Market Research Institute",
         "role": "Founder & CEO",
         "period": "2020 — present",
         "results": [
-          "Built from scratch, from idea and concept to the #1 automotive analytics center in Ukraine, the most well-known in the country",
-          "Became the most cited automotive market expert in Ukraine — Forbes, Wired, Avtotsentr, Auto.ria, WardsAuto etc.",
-          "Created the first Big Data infrastructure for automotive market in the country: Tableau dashboards, monthly reports, forecasting models",
+          "Built from scratch, from idea and concept to an analytics centre whose data the National Bank of Ukraine and the Accounting Chamber cite",
+          "Quoted by Forbes, Wired, Avtotsentr, Auto.ria, WardsAuto and other outlets",
+          "Created a Big Data infrastructure for the car market: Tableau dashboards, monthly reports, forecasting models",
           "AMRI data used by government agencies, international partners, car dealers and 120+ media",
           "Built a wide network of professional contacts in Ukraine and abroad through active networking",
           "Speaking at AUTO.RIA conferences, auto camps. Live comments on 1+1, ICTV, Kyiv24, Suspilne, Radio NV, National Marathon",
           "Author columns for Forbes, WardsAuto, Wired, Avtotsentr, 24 Kanal, lb.ua etc."
-        ]
+        ],
+        "before": "2020: just an idea and a concept.",
+        "after": "Government agencies, international partners, car dealers and 120+ media outlets use the Institute’s data."
       },
       {
         "name": "West Auto Hub (WAH)",
@@ -332,9 +336,13 @@
           "Built management dashboards; department efficiency analysis, KPI system",
           "Built marketing strategy and PR from scratch: positioning, content, video communications",
           "Launched data-driven performance campaigns; growth of qualified leads"
-        ]
+        ],
+        "before": "No certification software, no marketing or PR function.",
+        "after": "Its own certification software, management dashboards, and marketing and PR that bring qualified leads."
       }
-    ]
+    ],
+    "before": "Before",
+    "after": "After"
   },
   "civic": {
     "sectionTag": "Advocacy",
@@ -366,7 +374,7 @@
   "media": {
     "sectionTag": "Press & Media",
     "title": "Media and talks",
-    "subtitle": "Most cited automotive expert in Ukraine",
+    "subtitle": "I comment on the car market for Ukrainian and international media",
     "quotes": [
       {
         "text": "The source of corruption is customs officers who can set the customs value of a car at their own discretion. An undervalued customs value allows reducing the tax amount.",
@@ -420,7 +428,7 @@
     "topics": {
       "title": "Speaking topics",
       "items": [
-        "A newsroom without people. How Ukraine’s first fully autonomous car news outlet works.",
+        "A newsroom without people. How a fully autonomous car news outlet works.",
         "A salesperson replied. Did the buyer get a quote? Using AI to review sales conversations.",
         "No ready-made service fits. How a company can build its own product with AI.",
         "What Ukrainians buy and how to interpret vehicle registrations, imports and resales.",
@@ -429,13 +437,80 @@
     },
     "bio": {
       "title": "Short speaker bio",
-      "text": "Stanislav Buchatskyi is an expert in bringing AI into the automotive business and Ukraine’s most cited car market expert. He co-owns the AI consultancy LATWO and is the founder and head of the Automotive Market Research Institute, the country’s No. 1 automotive analytics centre. He audits business processes and designs software, automations and AI agents. Until March 2026 he was CEO of Dilizy.ai, Ukraine’s first AI platform for the automotive business. An architect by training, he was one of the initiators of Mykola Zaporozhets, the campaign that led to changes in customs law. In 2020 he cleared the first car through Ukrainian customs as a historical treasure. He is a classic car and genealogy enthusiast."
+      "text": "Stanislav Buchatskyi is an expert in bringing AI into the automotive business and an analyst of Ukraine’s car market. He co-owns the AI consultancy LATWO and is the founder and head of the Automotive Market Research Institute, whose data the National Bank of Ukraine and the Accounting Chamber cite. He audits business processes and designs software, automations and AI agents. Until March 2026 he was CEO of Dilizy.ai, an AI platform for the automotive business. An architect by training, he was one of the initiators of Mykola Zaporozhets, the campaign that led to changes in customs law. In 2020 he cleared the first car through Ukrainian customs as a historical treasure. He is a classic car and genealogy enthusiast."
+    },
+    "talks": {
+      "title": "Talks and publications",
+      "video": {
+        "id": "nv4Qr-lnT9Q",
+        "title": "Webinar “Market. Trends. Buyers”",
+        "note": "AUTO.RIA, West Auto Hub and the Automotive Market Research Institute, 2024, in Ukrainian",
+        "cta": "Watch the webinar"
+      },
+      "items": [
+        {
+          "outlet": "WardsAuto",
+          "year": 2023,
+          "text": "Interview comments on used cars in wartime Ukraine",
+          "href": "https://www.wardsauto.com/news/archive-wards-war-slows-but-doesn-t-stop-ukraine-s-auto-industry/797184/",
+          "lang": "en"
+        },
+        {
+          "outlet": "LATWO, YouTube",
+          "year": 2026,
+          "text": "Video about the autonomous media platform",
+          "href": "https://www.youtube.com/watch?v=wpxWtbtpB1Y",
+          "lang": "uk"
+        },
+        {
+          "outlet": "IBRM SAMAR",
+          "year": 2026,
+          "text": "My article on Ukrainian car dealerships under fire",
+          "href": "https://www.samar.pl/wiadomosci/ukraina-inwazja-rynek-motoryzacyjny-2026",
+          "lang": "pl"
+        },
+        {
+          "outlet": "Numerama",
+          "year": 2024,
+          "text": "Why the Volkswagen ID.4 took off in Ukraine",
+          "href": "https://www.numerama.com/vroom/1659040-comment-cette-voiture-electrique-simpose-en-ukraine-malgre-la-guerre.html",
+          "lang": "fr"
+        },
+        {
+          "outlet": "Hromadske Radio",
+          "year": 2025,
+          "text": "Radio interview on EV imports",
+          "href": "https://hromadske.radio/news/2025/06/09/na-sohodni-znachna-chastyna-importu-elektromobili-holova-instytutu-doslidzhen-avtorynku",
+          "lang": "uk"
+        },
+        {
+          "outlet": "IBRM SAMAR",
+          "year": 2024,
+          "text": "My analysis of how the border blockade affected imports",
+          "href": "https://www.samar.pl/wiadomosci/blokada-granic-a-import-samochodow-do-ukrainy-2024",
+          "lang": "pl"
+        },
+        {
+          "outlet": "Forbes Ukraine",
+          "year": 2022,
+          "text": "Comments on import relief and used car prices",
+          "href": "https://forbes.ua/inside/cherez-pilgi-tsini-na-vzhivani-avto-vpali-na-chvert-do-5100-i-znovu-zrosli-skilki-budut-koshtuvati-bu-mashini-dali-28072022-7413",
+          "lang": "uk"
+        },
+        {
+          "outlet": "AUTO.RIA",
+          "year": 2022,
+          "text": "My talk on competition between new and nearly new cars",
+          "href": "https://auto.ria.com/uk/news/events/256957/antikrizovi-rishennya-dlya-avtobiznesu-yak-projshla-konferencziya-aut.html",
+          "lang": "uk"
+        }
+      ]
     }
   },
   "contact": {
     "sectionTag": "Get in touch",
     "title": "Let’s collaborate",
-    "subtitle": "If you want to take your business to the next level, need expert consultation, or are looking for a speaker — write to me.",
+    "subtitle": "Write to me if you need a process audit, a system for your automotive business, a media comment or a talk.",
     "form": {
       "name": "Your Name",
       "namePlaceholder": "What's your name?",
@@ -536,23 +611,81 @@
     "items": [
       {
         "title": "A platform for car importers and logistics companies",
-        "desc": "CRM, messenger chats, logistics, customs documents, an import calculator. Runs in three companies."
+        "desc": "CRM, messenger chats, logistics, customs documents, an import calculator. Runs in three companies.",
+        "media": {
+          "kind": "flow",
+          "label": "A car’s path through the system",
+          "steps": [
+            "Enquiry",
+            "Car selection",
+            "Deal",
+            "Delivery",
+            "Customs",
+            "Handover"
+          ]
+        }
       },
       {
         "title": "An AI assistant for the team",
-        "desc": "Understands plain language in Telegram, acts in the CRM, and asks for confirmation before risky actions."
+        "desc": "Understands plain language in Telegram, acts in the CRM, and asks for confirmation before risky actions.",
+        "media": {
+          "kind": "chat",
+          "label": "Sample Telegram conversation",
+          "lines": [
+            [
+              "me",
+              "Remind Olena to call the Tucson customer back tomorrow at 10:00"
+            ],
+            [
+              "bot",
+              "Task created for Olena, tomorrow at 10:00. I linked the enquiry."
+            ],
+            [
+              "me",
+              "Move the deal to “Paid”"
+            ],
+            [
+              "bot",
+              "This will change the deal stage. Confirm?"
+            ]
+          ],
+          "confirm": "Confirm",
+          "cancel": "Cancel"
+        }
       },
       {
         "title": "A catalogue of cars from around the world",
-        "desc": "Lots from auctions and marketplaces in China, the USA and Korea in one place, with the full price calculated."
+        "desc": "Lots from auctions and marketplaces in China, the USA and Korea in one place, with the full price calculated.",
+        "media": {
+          "kind": "screen",
+          "img": "catalog",
+          "alt": "Catalogue of used cars from China on the Dobrokar website: brand filters and car cards with condition grades",
+          "cta": "Open the Dobrokar catalogue",
+          "href": "https://dobrokar.pl/en/cars"
+        }
       },
       {
         "title": "An autonomous automotive media outlet",
-        "desc": "Finds news, writes in Ukrainian, translates into Polish and English, builds charts and publishes. No newsroom."
+        "desc": "Finds news, writes in Ukrainian, translates into Polish and English, builds charts and publishes. No newsroom.",
+        "media": {
+          "kind": "video",
+          "img": "newsroom",
+          "id": "wpxWtbtpB1Y",
+          "alt": "Screen recording: an article on the autonomous media site",
+          "cta": "Watch the video",
+          "note": "YouTube, 2026, in Ukrainian"
+        }
       },
       {
         "title": "Ukraine’s car-market data",
-        "desc": "Registrations and listings, plus the open Automarket Live dashboard."
+        "desc": "Registrations and listings, plus the open Automarket Live dashboard.",
+        "media": {
+          "kind": "screen",
+          "img": "live",
+          "alt": "The Automarket Live dashboard: monthly car sales in Ukraine",
+          "cta": "Open Automarket Live",
+          "href": "https://eauto.org.ua/automarket-live"
+        }
       }
     ]
   },
@@ -622,12 +755,14 @@
       {
         "title": "A family archive and Gemini",
         "body": "I’m into genealogy. My ancestor’s personnel file is dozens of pages of old German handwriting from the days of Austria-Hungary. Translators would have charged over €5,000. I deciphered it with AI in a few days.",
-        "href": "https://latwo.eu/en/blog/decode-handwritten-text-with-ai-gemini"
+        "href": "https://latwo.eu/en/blog/decode-handwritten-text-with-ai-gemini",
+        "alt": "An 1843 parish register entry: the marriage of Lucas Buczacki of Zawałów"
       },
       {
         "title": "Classic cars",
         "body": "In a garage, a story starts with a chassis number. Sometimes finding out what’s behind it is as much fun as the car itself.",
-        "href": null
+        "href": null,
+        "alt": "Stanislav Buchatskyi at the wheel of a classic car"
       },
       {
         "title": "Travel",

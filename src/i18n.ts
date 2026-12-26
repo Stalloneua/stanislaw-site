@@ -54,6 +54,8 @@ export const ui: Record<Locale, Record<string, string>> = {
     copied: 'Скопійовано',
     copyError: 'Скопіюйте текст вручну',
     archive: 'Як я розшифрував архів з AI',
+    telegram: 'Telegram Інституту',
+    play: 'Відтворити',
   },
   en: {
     menu: 'Menu',
@@ -75,6 +77,8 @@ export const ui: Record<Locale, Record<string, string>> = {
     copied: 'Copied',
     copyError: 'Select and copy the text',
     archive: 'How I deciphered the archive with AI',
+    telegram: 'Institute’s Telegram',
+    play: 'Play',
   },
   pl: {
     menu: 'Menu',
@@ -96,6 +100,8 @@ export const ui: Record<Locale, Record<string, string>> = {
     copied: 'Skopiowano',
     copyError: 'Skopiuj tekst ręcznie',
     archive: 'Jak odczytałem archiwum z AI',
+    telegram: 'Telegram Instytutu',
+    play: 'Odtwórz',
   },
 };
 

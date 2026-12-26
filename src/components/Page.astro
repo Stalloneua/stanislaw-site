@@ -12,6 +12,11 @@ import talk from '../assets/photos/talk-chart.jpg';
 import dynamics from '../assets/photos/conference-dynamics.jpg';
 import workshop from '../assets/photos/workshop.jpg';
 import zaporozhets from '../assets/photos/zaporozhets.jpg';
+import classicCar from '../assets/photos/classic-car.jpg';
+import metric from '../assets/photos/metric-1843.png';
+import screenCatalog from '../assets/screens/catalog.jpg';
+import screenLive from '../assets/screens/live.jpg';
+import screenNewsroom from '../assets/screens/newsroom.jpg';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -22,6 +27,7 @@ const byKey = (mods: Record<string, { default: ImageMetadata }>) =>
   Object.fromEntries(Object.entries(mods).map(([p, m]) => [p.split('/').pop()!.split('.')[0], m.default]));
 const logos = byKey(import.meta.glob('../assets/logos/*', { eager: true }));
 const avatars = byKey(import.meta.glob('../assets/avatars/*', { eager: true }));
+const screens: Record<string, ImageMetadata> = { catalog: screenCatalog, live: screenLive, newsroom: screenNewsroom };
 
 // The pill holds five links; the menu on small screens lists every section.
 const nav = [
@@ -180,11 +186,52 @@ const jsonLd = [
           <h2 class="h2">{t.now.title}</h2>
           <p class="section__sub">{t.now.subtitle}</p>
         </div>
-        <ul class="now">
-          {t.now.items.map((it) => (
-            <li><h3 class="h3">{it.title}</h3><p>{it.desc}</p></li>
-          ))}
-        </ul>
+        <div class="now">
+          {t.now.items.map((it, i) => {
+            const m = it.media;
+            return (
+              <details class="now__row opens" name="now" open={i === 0}>
+                <summary>
+                  <h3 class="h3">{it.title}</h3>
+                  <p>{it.desc}</p>
+                  <Icon name="plus" size={22} class="opens__toggle" />
+                </summary>
+                <div class="now__media">
+                  {m.kind === 'flow' && (
+                    <figure class="flow">
+                      <figcaption>{m.label}</figcaption>
+                      <ol>{m.steps.map((st: string) => <li><span>{st}</span></li>)}</ol>
+                    </figure>
+                  )}
+                  {m.kind === 'chat' && (
+                    <figure class="chat">
+                      <figcaption>{m.label}</figcaption>
+                      <ol>
+                        {m.lines.map((ln: string[]) => <li class={`chat__${ln[0]}`}>{ln[1]}</li>)}
+                      </ol>
+                      <p class="chat__keys" aria-hidden="true"><span>{m.confirm}</span><span>{m.cancel}</span></p>
+                    </figure>
+                  )}
+                  {m.kind === 'screen' && (
+                    <figure class="shot">
+                      <Image src={screens[m.img]} alt={m.alt} widths={[640, 960, 1440, 1920]} sizes="(min-width: 1100px) 60rem, 92vw" />
+                      <figcaption><a class="src" href={m.href} target="_blank" rel="noopener">{m.cta} <Icon name="external" size={15} /></a></figcaption>
+                    </figure>
+                  )}
+                  {m.kind === 'video' && (
+                    <figure class="shot">
+                      <a class="video" href={`https://www.youtube.com/watch?v=${m.id}`} target="_blank" rel="noopener" data-video={m.id} data-title={it.title}>
+                        <Image src={screens[m.img]} alt={m.alt} widths={[640, 960, 1280]} sizes="(min-width: 1100px) 60rem, 92vw" />
+                        <span class="video__play"><Icon name="play" size={26} /></span>
+                        <span class="video__label">{m.cta}<small>{m.note}</small></span>
+                      </a>
+                    </figure>
+                  )}
+                </div>
+              </details>
+            );
+          })}
+        </div>
       </div>
     </section>
 
@@ -320,6 +367,10 @@ const jsonLd = [
                 <span class="case__meta">{c.role}<br />{c.period}</span>
                 <Icon name="plus" size={22} class="opens__toggle" />
               </summary>
+              <dl class="ba">
+                <div class="ba__before"><dt>{t.caseStudies.before}</dt><dd>{c.before}</dd></div>
+                <div class="ba__after"><dt>{t.caseStudies.after}</dt><dd>{c.after}</dd></div>
+              </dl>
               <ul class="case__results">
                 {c.results.map((r) => <li>{r}</li>)}
               </ul>
@@ -447,6 +498,26 @@ const jsonLd = [
             <ul>{t.media.topics.items.map((x) => <li>{x}</li>)}</ul>
           </div>
         </div>
+        <div class="talks">
+          <h3 class="h3">{t.media.talks.title}</h3>
+          <div class="talks__grid">
+            <a class="video video--plain" href={`https://www.youtube.com/watch?v=${t.media.talks.video.id}`} target="_blank" rel="noopener" data-video={t.media.talks.video.id} data-title={t.media.talks.video.title}>
+              <span class="video__play"><Icon name="play" size={26} /></span>
+              <span class="video__title">{t.media.talks.video.title}</span>
+              <span class="video__label">{t.media.talks.video.cta}<small>{t.media.talks.video.note}</small></span>
+            </a>
+            <ul class="talks__list">
+              {t.media.talks.items.map((it) => (
+                <li>
+                  <a href={it.href} target="_blank" rel="noopener" hreflang={it.lang}>
+                    <span>{it.text}</span>
+                    <small>{it.outlet}, {it.year}{it.lang !== lang ? `, ${localeMeta[it.lang as Locale]?.label ?? it.lang.toUpperCase()}` : ''}</small>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
         <div class="bio">
           <h3 class="h3">{t.media.bio.title}</h3>
           <p data-bio>{t.media.bio.text}</p>
@@ -505,7 +576,8 @@ const jsonLd = [
       <div class="wrap">
         <div class="section__head"><h2 class="h2">{t.offwork.title}</h2></div>
         <div class="off">
-          <div data-reveal>
+          <article class="off__item" data-reveal>
+            <figure class="off__doc"><Image src={metric} alt={t.offwork.items[0].alt} widths={[640, 1247]} sizes="(min-width: 860px) 40rem, 92vw" /></figure>
             <svg class="tree" viewBox="0 0 312 160" aria-hidden="true">
               {tree.links.map((l) => <path d={l.d} pathLength="1" style={`--g:${l.g - 1}`} />)}
               {tree.nodes.map((n) => <rect x={n.x - 4} y={n.y - 4} width="8" height="8" style={`--g:${Math.max(n.g - 1, 0)}`} />)}
@@ -515,12 +587,18 @@ const jsonLd = [
             {t.offwork.items[0].href && (
               <a class="src" href={t.offwork.items[0].href} target="_blank" rel="noopener">{u.archive} <Icon name="external" size={15} /></a>
             )}
+          </article>
+          <div class="off__side">
+            <article class="off__item">
+              <figure class="off__photo" data-tilt><Image src={classicCar} alt={t.offwork.items[1].alt} widths={[400, 800]} sizes="(min-width: 860px) 22rem, 70vw" /></figure>
+              <h3 class="h3">{t.offwork.items[1].title}</h3>
+              <p>{t.offwork.items[1].body}</p>
+            </article>
+            <article class="off__item off__item--line">
+              <h3 class="h3">{t.offwork.items[2].title}</h3>
+              <p>{t.offwork.items[2].body}</p>
+            </article>
           </div>
-          <ul class="off__side">
-            {t.offwork.items.slice(1).map((it) => (
-              <li><h3 class="h3">{it.title}</h3><p>{it.body}</p></li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
@@ -566,7 +644,7 @@ const jsonLd = [
           </a>
           <ul class="socials" aria-label={t.contact.socialLabel}>
             {site.socials.map((s) => (
-              <li><a href={s.href} target="_blank" rel="noopener"><Icon name={s.id} size={20} /> {s.label}</a></li>
+              <li><a href={s.href} target="_blank" rel="noopener"><Icon name={s.id} size={20} /> {s.label || u[s.id]}</a></li>
             ))}
           </ul>
         </div>

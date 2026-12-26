@@ -37,6 +37,17 @@ npm run build    # output in dist/
 
 ## Deploy
 
-Cloudflare Pages, project `stanislaw-site` in the account that holds the `latwo.eu` zone. Every push to `main` is built
-(`npm run build`, output `dist/`) and published automatically; other branches get a preview address.
-Node version: `.node-version`. Response headers: `public/_headers`.
+The site is static files served by Caddy on the `codex-main` server (`167.233.151.237`), where the DNS record of
+`stanislaw.latwo.eu` points. Releases live side by side in `/srv/stanislaw-releases/<commit>`, and the `current` link
+names the one that is served. Caddy reads the link on every request, so a release or a rollback is one link change
+with no reload.
+
+A release is a job in the `Dobrokar/ops` repository and needs the owner's approval, like every server change:
+
+1. `npm ci && npm run build`, then pack `dist/` as `payload/stanislaw-site-<commit>.tar.gz` in `Dobrokar/ops`.
+2. Add `jobs/<date>-stanislaw-site-release.sh`: it checks the archive hash, unpacks it into
+   `/srv/stanislaw-releases/<commit>`, checks that Caddy can read it and moves the `current` link.
+3. To roll back, a job points `current` at the previous commit folder. Old releases stay on the server.
+
+Nothing is published by a push to this repository. `public/_headers` is not read by Caddy; response headers are set in
+`/etc/caddy/latwo.d/stanislaw-site.caddy` on the server.

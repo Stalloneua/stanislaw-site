@@ -58,7 +58,7 @@
     "title": "O mnie",
     "p1": "Moja podróż to historia o tym, jak pasja do samochodów i wiara w siłę danych mogą zmienić całą branżę. Wszystko zaczęło się w 2014 roku od aktywizmu obywatelskiego i walki o cywilizowany rynek samochodów używanych na Ukrainie.",
     "p2": "W latach 2016–2017 stałem się jednym z inicjatorów projektu \"Mikołaj Zaporożec\" — medialnego fenomenu z milionami wyświetleń, który bezpośrednio doprowadził do zmian legislacyjnych. Następnie założyłem organizację obywatelską \"Dostępne Auto\" (2017–2020), która kontynuowała walkę o liberalizację importu i otworzyła Ukraińcom dostęp do jakościowych samochodów z zagranicy.",
-    "p3": "W 2020 roku założyłem Instytut Badań Rynku Motoryzacyjnego (AMRI) — podniosłem projekt od zera, od idei i koncepcji do najbardziej znanego centrum analitycznego rynku motoryzacyjnego na Ukrainie. AMRI stał się nr 1 źródłem analityki dla tysięcy firm, organów rządowych i 120+ mediów. W 2025 roku zostałem Współzałożycielem LATWO — agencji konsultingowej AI nowej generacji.",
+    "p3": "W 2020 roku założyłem Instytut Badań Rynku Motoryzacyjnego (AMRI) i zbudowałem go od zera: od idei i koncepcji do centrum analitycznego, na którego dane powołują się instytucje państwowe. Z analityki AMRI korzystają firmy, organy rządowe i 120+ mediów. W 2025 roku zostałem współzałożycielem LATWO, agencji konsultingowej AI.",
     "p4": "Dziś łączę głęboką wiedzę branżową z praktycznym doświadczeniem w tworzeniu produktów SaaS i wdrażaniu AI. Dzięki aktywnemu networkingowi posiadam szerokie kontakty zawodowe na Ukrainie i za granicą — od dealerów samochodowych po międzynarodowe firmy analityczne. Moją misją jest pomaganie przedsiębiorcom w budowaniu systemowego biznesu i pewnym patrzeniu w przyszłość.",
     "timeline_title": "Kluczowe momenty",
     "lead": "Projektuję CRM-y, agentów AI i automatyzacje, z których codziennie korzystają firmy zajmujące się importem, sprzedażą i dostawą aut. W 2020 roku założyłem Automotive Market Research Institute (AMRI): na jego dane powołują się Narodowy Bank Ukrainy i Izba Obrachunkowa Ukrainy. Współwłaściciel LATWO.",
@@ -168,7 +168,7 @@
         "name": "LATWO",
         "role": "Współzałożyciel",
         "period": "2025 — teraz",
-        "desc": "Agencja konsultingowa AI. Pomagamy przedsiębiorcom przejść od chaosu do systemu — budować przewidywalne, skalowalne biznesy z AI i automatyzacją.",
+        "desc": "AI i oprogramowanie dla branży motoryzacyjnej: audyty procesów, CRM, agenci AI, integracje i szkolenia zespołów.",
         "link": "https://latwo.eu",
         "logo": "latwo",
         "current": true
@@ -177,7 +177,7 @@
         "name": "AMRI (Instytut Badań Rynku Motoryzacyjnego)",
         "role": "Założyciel i CEO",
         "period": "2020 — teraz",
-        "desc": "Zbudowane od zera — od idei i koncepcji do nr 1 centrum analitycznego rynku motoryzacyjnego na Ukrainie. Najbardziej znane źródło danych dla organów rządowych, partnerów międzynarodowych, dealerów i 120+ mediów.",
+        "desc": "Zbudowany od zera: od idei i koncepcji do centrum analitycznego, na którego dane powołują się Narodowy Bank Ukrainy i Izba Obrachunkowa. Źródło danych dla organów rządowych, partnerów międzynarodowych, dealerów i 120+ mediów.",
         "link": "https://eauto.org.ua",
         "logo": "amri",
         "current": true
@@ -186,7 +186,7 @@
         "name": "Dilizy.ai",
         "role": "Senior BA → Product Owner → CEO",
         "period": "maj 2023 — marzec 2026",
-        "desc": "Pierwsza na Ukrainie platforma AI dla branży motoryzacyjnej. Ekosystem z DMS, SMS, PWA, modułami BigData. Strategiczny rozwój i skalowanie na rynkach Polski i CEE.",
+        "desc": "Platforma AI dla branży motoryzacyjnej. Ekosystem z DMS, SMS, PWA, modułami BigData. Strategiczny rozwój i skalowanie na rynkach Polski i CEE.",
         "link": "https://dilizy.ai",
         "logo": "dilizy",
         "current": false
@@ -212,7 +212,7 @@
       {
         "name": "Gildia Klasycznych Samochodów",
         "role": "Współzałożyciel",
-        "period": "",
+        "period": "2026 — teraz",
         "desc": "Organizacja pozarządowa. Odpowiadam za relacje międzynarodowe i partnerstwa.",
         "link": "https://www.classicauto.org.ua/",
         "logo": "guild",
@@ -248,7 +248,7 @@
       {
         "name": "Międzynarodowa grupa motoryzacyjna",
         "role": "Konsultant",
-        "period": "",
+        "period": "2026",
         "desc": "Doradzałem w sprawie ukraińskiego rynku aut. Szczegóły objęte NDA.",
         "link": "",
         "logo": "nda",
@@ -305,21 +305,25 @@
           "Strategia GTM: udane uruchomienie produktu w Polsce i na Ukrainie",
           "Budowa sieci partnerów strategicznych w UE; adaptacja modelu biznesowego do standardów europejskich",
           "Osiągnięcie 90% celowanych leadów w kampaniach BigData"
-        ]
+        ],
+        "before": "Rozwój prowadził zewnętrzny wykonawca.",
+        "after": "Własny zespół programistów: koszty niższe o 40%, wdrożenia dwa razy szybciej."
       },
       {
         "name": "AMRI — Instytut Badań Rynku Motoryzacyjnego",
         "role": "Założyciel i CEO",
         "period": "2020 — teraz",
         "results": [
-          "Zbudowane od zera, od idei i koncepcji do nr 1 centrum analitycznego rynku motoryzacyjnego na Ukrainie, najbardziej znanego w kraju",
-          "Został najczęściej cytowanym ekspertem rynku motoryzacyjnego na Ukrainie — Forbes, Wired, Avtotsentr, Auto.ria, WardsAuto itp.",
-          "Stworzył pierwszą infrastrukturę Big Data dla rynku motoryzacyjnego w kraju: dashboardy Tableau, raporty miesięczne, modele prognostyczne",
+          "Zbudowany od zera, od idei i koncepcji do centrum analitycznego, na którego dane powołują się Narodowy Bank Ukrainy i Izba Obrachunkowa",
+          "Cytują mnie Forbes, Wired, Avtotsentr, Auto.ria, WardsAuto i inne media",
+          "Stworzyłem infrastrukturę Big Data dla rynku motoryzacyjnego: dashboardy Tableau, raporty miesięczne, modele prognostyczne",
           "Dane AMRI wykorzystywane przez organy rządowe, partnerów międzynarodowych, dealerów i 120+ mediów",
           "Zbudował szeroką sieć kontaktów zawodowych na Ukrainie i za granicą dzięki aktywnemu networkingowi",
           "Wystąpienia na konferencjach AUTO.RIA, auto-campach. Komentarze na żywo w 1+1, ICTV, Kijów24, Suspilne, Radio NV, Maraton Narodowy",
           "Autorskie kolumny dla Forbes, WardsAuto, Wired, Avtotsentr, 24 Kanał, lb.ua itp."
-        ]
+        ],
+        "before": "2020 rok: tylko idea i koncepcja.",
+        "after": "Z danych Instytutu korzystają organy rządowe, partnerzy międzynarodowi, dealerzy i 120+ mediów."
       },
       {
         "name": "West Auto Hub (WAH)",
@@ -332,9 +336,13 @@
           "Budowanie dashboardów zarządczych; analiza efektywności działów, system KPI",
           "Budowanie strategii marketingowej i PR od zera: pozycjonowanie, treści, komunikacja wideo",
           "Uruchomienie kampanii performance opartych na danych; wzrost kwalifikowanych leadów"
-        ]
+        ],
+        "before": "Nie było oprogramowania do certyfikacji ani marketingu i PR.",
+        "after": "Własne oprogramowanie do certyfikacji, dashboardy zarządcze oraz marketing i PR, które przynoszą kwalifikowane leady."
       }
-    ]
+    ],
+    "before": "Było",
+    "after": "Jest"
   },
   "civic": {
     "sectionTag": "Rzecznictwo",
@@ -366,7 +374,7 @@
   "media": {
     "sectionTag": "Prasa i Media",
     "title": "Media i wystąpienia",
-    "subtitle": "Najczęściej cytowany ekspert motoryzacyjny Ukrainy",
+    "subtitle": "Komentuję rynek motoryzacyjny dla mediów ukraińskich i zagranicznych",
     "quotes": [
       {
         "text": "Źródłem korupcji są celnicy, którzy mogą według własnego uznania ustalać wartość celną samochodu. Zaniżona wartość celna pozwala zmniejszyć kwotę podatku.",
@@ -420,7 +428,7 @@
     "topics": {
       "title": "Tematy wystąpień",
       "items": [
-        "Redakcja bez ludzi. Jak działa pierwszy w Ukrainie w pełni autonomiczny portal motoryzacyjny.",
+        "Redakcja bez ludzi. Jak działa w pełni autonomiczny portal motoryzacyjny.",
         "Handlowiec odpisał. Czy klient dostał ofertę? AI w analizie sprzedaży.",
         "Nie ma gotowego narzędzia. Jak firma może zbudować własny produkt z AI.",
         "Co kupują Ukraińcy? Jak interpretować dane o rejestracjach, imporcie i odsprzedaży.",
@@ -429,13 +437,80 @@
     },
     "bio": {
       "title": "Biogram dla redakcji",
-      "text": "Stanisław Buczacki jest ekspertem wdrożeń AI w branży motoryzacyjnej i najczęściej cytowanym ekspertem rynku motoryzacyjnego w Ukrainie. Współwłaściciel agencji doradczej AI LATWO, założyciel i szef Automotive Market Research Institute (AMRI), centrum analitycznego nr 1 w branży. Prowadzi audyty procesów, projektuje oprogramowanie, automatyzacje i agentów AI. Do marca 2026 r. był CEO Dilizy.ai, pierwszej w Ukrainie platformy AI dla branży motoryzacyjnej. Z wykształcenia architekt. Jeden z inicjatorów projektu „Mikołaj Zaporożec”, po którym zmieniło się prawo celne. W 2020 r. sprowadził pierwsze w Ukrainie auto odprawione jako wartość historyczna. Interesuje się klasycznymi samochodami i genealogią."
+      "text": "Stanisław Buczacki jest ekspertem wdrożeń AI w branży motoryzacyjnej i analitykiem rynku motoryzacyjnego Ukrainy. Współwłaściciel agencji doradczej AI LATWO, założyciel i szef Automotive Market Research Institute (AMRI), na którego dane powołują się Narodowy Bank Ukrainy i Izba Obrachunkowa. Prowadzi audyty procesów, projektuje oprogramowanie, automatyzacje i agentów AI. Do marca 2026 r. był CEO Dilizy.ai, platformy AI dla branży motoryzacyjnej. Z wykształcenia architekt. Jeden z inicjatorów projektu „Mikołaj Zaporożec”, po którym zmieniło się prawo celne. W 2020 r. sprowadził pierwsze w Ukrainie auto odprawione jako wartość historyczna. Interesuje się klasycznymi samochodami i genealogią."
+    },
+    "talks": {
+      "title": "Wystąpienia i publikacje",
+      "video": {
+        "id": "nv4Qr-lnT9Q",
+        "title": "Webinar „Rynek. Trendy. Kupujący”",
+        "note": "AUTO.RIA, West Auto Hub i Automotive Market Research Institute, 2024, po ukraińsku",
+        "cta": "Obejrzyj webinar"
+      },
+      "items": [
+        {
+          "outlet": "IBRM SAMAR",
+          "year": 2026,
+          "text": "Mój artykuł o ukraińskich dealerach pod ostrzałem",
+          "href": "https://www.samar.pl/wiadomosci/ukraina-inwazja-rynek-motoryzacyjny-2026",
+          "lang": "pl"
+        },
+        {
+          "outlet": "IBRM SAMAR",
+          "year": 2024,
+          "text": "Moja analiza wpływu blokady granicy na import aut",
+          "href": "https://www.samar.pl/wiadomosci/blokada-granic-a-import-samochodow-do-ukrainy-2024",
+          "lang": "pl"
+        },
+        {
+          "outlet": "LATWO, YouTube",
+          "year": 2026,
+          "text": "Film o autonomicznej platformie medialnej",
+          "href": "https://www.youtube.com/watch?v=wpxWtbtpB1Y",
+          "lang": "uk"
+        },
+        {
+          "outlet": "WardsAuto",
+          "year": 2023,
+          "text": "Komentarz o roli rynku wtórnego w czasie wojny",
+          "href": "https://www.wardsauto.com/news/archive-wards-war-slows-but-doesn-t-stop-ukraine-s-auto-industry/797184/",
+          "lang": "en"
+        },
+        {
+          "outlet": "Hromadske Radio",
+          "year": 2025,
+          "text": "Rozmowa o imporcie aut elektrycznych",
+          "href": "https://hromadske.radio/news/2025/06/09/na-sohodni-znachna-chastyna-importu-elektromobili-holova-instytutu-doslidzhen-avtorynku",
+          "lang": "uk"
+        },
+        {
+          "outlet": "Numerama",
+          "year": 2024,
+          "text": "Skąd popularność Volkswagena ID.4 w Ukrainie",
+          "href": "https://www.numerama.com/vroom/1659040-comment-cette-voiture-electrique-simpose-en-ukraine-malgre-la-guerre.html",
+          "lang": "fr"
+        },
+        {
+          "outlet": "Forbes Ukraine",
+          "year": 2022,
+          "text": "Komentarz o ulgach i cenach aut używanych",
+          "href": "https://forbes.ua/inside/cherez-pilgi-tsini-na-vzhivani-avto-vpali-na-chvert-do-5100-i-znovu-zrosli-skilki-budut-koshtuvati-bu-mashini-dali-28072022-7413",
+          "lang": "uk"
+        },
+        {
+          "outlet": "AUTO.RIA",
+          "year": 2022,
+          "text": "Moje wystąpienie o konkurencji aut nowych i prawie nowych",
+          "href": "https://auto.ria.com/uk/news/events/256957/antikrizovi-rishennya-dlya-avtobiznesu-yak-projshla-konferencziya-aut.html",
+          "lang": "uk"
+        }
+      ]
     }
   },
   "contact": {
     "sectionTag": "Kontakt",
     "title": "Współpracujmy",
-    "subtitle": "Jeśli chcesz przenieść swój biznes na wyższy poziom, potrzebujesz konsultacji eksperckiej lub szukasz mówcy — napisz do mnie.",
+    "subtitle": "Napisz, jeśli potrzebujesz audytu procesów, systemu dla firmy motoryzacyjnej, komentarza dla mediów lub wystąpienia.",
     "form": {
       "name": "Twoje imię",
       "namePlaceholder": "Jak się nazywasz?",
@@ -536,23 +611,81 @@
     "items": [
       {
         "title": "Platforma dla importerów i firm logistycznych",
-        "desc": "CRM, czaty z komunikatorów, logistyka, dokumenty celne, kalkulator importu. Działa w trzech firmach."
+        "desc": "CRM, czaty z komunikatorów, logistyka, dokumenty celne, kalkulator importu. Działa w trzech firmach.",
+        "media": {
+          "kind": "flow",
+          "label": "Droga auta w systemie",
+          "steps": [
+            "Zapytanie",
+            "Dobór auta",
+            "Umowa",
+            "Dostawa",
+            "Odprawa celna",
+            "Wydanie"
+          ]
+        }
       },
       {
         "title": "Asystent AI dla zespołu",
-        "desc": "Rozumie zwykły język w Telegramie, działa w CRM, a przed ryzykownym działaniem prosi o potwierdzenie."
+        "desc": "Rozumie zwykły język w Telegramie, działa w CRM, a przed ryzykownym działaniem prosi o potwierdzenie.",
+        "media": {
+          "kind": "chat",
+          "label": "Przykładowa rozmowa w Telegramie",
+          "lines": [
+            [
+              "me",
+              "Przypomnij Olenie, żeby jutro o 10:00 oddzwoniła do klienta w sprawie Tucsona"
+            ],
+            [
+              "bot",
+              "Utworzyłem zadanie dla Oleny na jutro, 10:00. Dodałem link do zapytania."
+            ],
+            [
+              "me",
+              "Przenieś umowę do etapu „Opłacone”"
+            ],
+            [
+              "bot",
+              "To zmieni etap umowy. Potwierdzić?"
+            ]
+          ],
+          "confirm": "Potwierdź",
+          "cancel": "Anuluj"
+        }
       },
       {
         "title": "Katalog aut ze świata",
-        "desc": "Oferty z aukcji i platform w Chinach, USA i Korei w jednym miejscu, z wyliczoną pełną ceną."
+        "desc": "Oferty z aukcji i platform w Chinach, USA i Korei w jednym miejscu, z wyliczoną pełną ceną.",
+        "media": {
+          "kind": "screen",
+          "img": "catalog",
+          "alt": "Katalog używanych aut z Chin na stronie Dobrokar: filtry marek i karty aut z klasą stanu",
+          "cta": "Otwórz katalog Dobrokar",
+          "href": "https://dobrokar.pl/pl/samochody"
+        }
       },
       {
         "title": "Autonomiczne medium motoryzacyjne",
-        "desc": "Znajduje wiadomości, pisze po ukraińsku, tłumaczy na polski i angielski, tworzy wykresy i publikuje. Bez redakcji."
+        "desc": "Znajduje wiadomości, pisze po ukraińsku, tłumaczy na polski i angielski, tworzy wykresy i publikuje. Bez redakcji.",
+        "media": {
+          "kind": "video",
+          "img": "newsroom",
+          "id": "wpxWtbtpB1Y",
+          "alt": "Nagranie ekranu: artykuł w serwisie autonomicznego medium",
+          "cta": "Obejrzyj film",
+          "note": "YouTube, 2026, po ukraińsku"
+        }
       },
       {
         "title": "Dane o rynku aut w Ukrainie",
-        "desc": "Rejestracje i ogłoszenia oraz otwarty dashboard Automarket Live."
+        "desc": "Rejestracje i ogłoszenia oraz otwarty dashboard Automarket Live.",
+        "media": {
+          "kind": "screen",
+          "img": "live",
+          "alt": "Dashboard Automarket Live: miesięczna sprzedaż aut w Ukrainie",
+          "cta": "Otwórz Automarket Live",
+          "href": "https://eauto.org.ua/automarket-live"
+        }
       }
     ]
   },
@@ -622,12 +755,14 @@
       {
         "title": "Rodzinne archiwum i Gemini",
         "body": "Zajmuję się genealogią. Teczka osobowa mojego przodka to dziesiątki stron rękopisu w dawnej niemczyźnie z czasów Austro-Węgier. Tłumacze wzięliby ponad 5 000 euro. Odczytałem ją z pomocą AI w kilka dni.",
-        "href": "https://latwo.eu/pl/blog/odczytywanie-rekopisu-z-ai-gemini"
+        "href": "https://latwo.eu/pl/blog/odczytywanie-rekopisu-z-ai-gemini",
+        "alt": "Wpis z księgi metrykalnej z 1843 roku: ślub Łukasza Buczackiego z Zawałowa"
       },
       {
         "title": "Samochody klasyczne",
         "body": "W garażu historia zaczyna się od numeru nadwozia. Czasem szukanie tego, co się za nim kryje, wciąga mnie nie mniej niż samo auto.",
-        "href": null
+        "href": null,
+        "alt": "Stanisław Buczacki za kierownicą klasycznego samochodu"
       },
       {
         "title": "Podróże",

@@ -65,16 +65,17 @@ Every motion has a job. There is no generic "fade up on scroll".
 | Block | What moves | Why | How | With reduced motion |
 | --- | --- | --- | --- | --- |
 | Hero | Road cruises; drive to a year; pause | The career as a drive | WAAPI on one element | Stands still; a year button jumps |
-| What runs today | Nothing yet | Rows will open to a demo screen when screens exist | - | - |
+| What runs today | One row opens at a time; a video plays in place after a click | Each system shows its proof | `<details name>` + CSS; `video.ts` | Opens at once |
 | Expertise | Gear knob: out to neutral, across, into gear; panel changes | Six directions, one at a time | CSS transitions, `--spring` easing | Jumps |
 | About | Two photos drift at different speeds | Depth | Motion `scroll()` | Still |
 | Timeline | Road follows the scroll, current stop lights up | 13 stops along one road | Motion `springValue` | Road jumps stop to stop |
 | Experience, cases | Row opens, plus turns into a cross | Details on demand | `<details>` + CSS | Opens at once |
+| Cases | The "after" panel slides in from the lane line when a case opens | Before and after side by side | CSS animation | Still |
 | Recommendations | Strip scrolls, drags, steps by buttons | 11 cards, signature always visible | Native scroll + pointer events | No smooth scroll |
 | Data | Figure counts up, micro chart draws | The number is the point | `inView()` + CSS | Final state |
 | Media | Outlet names loop slowly, stop on hover or focus | Many outlets in one line | CSS animation | Static, wrapped |
 | Civic | Photo moves slower than its frame | Depth | Motion `scroll()` | Still |
-| Outside work | Family tree draws by generation | Genealogy | CSS on SVG | Drawn |
+| Outside work | Family tree draws by generation; the classic car photo tilts to the pointer | Genealogy; a car you want to walk around | CSS on SVG; Motion `springValue` | Drawn; still |
 | Where to go | Cards lean to the pointer | Three ways out | Motion `springValue` | Still |
 | Contact | Centre line runs to the contact buttons | The road ends here | CSS animation | Still |
 
@@ -115,9 +116,18 @@ button, monospace "tech" labels, a fade-in on every section.
 5. Contrast of any new text pair is at least 4.5:1; tap targets at least 44px.
 6. Compare with the live page: no link, section, language version or meta tag disappears by accident.
 
-## Waiting for material
+## Material in the page and where it came from
 
-- Screens and short clips from the demo stand for "What runs today".
-- A talk video, 5 to 8 photos (work, classic cars, the archive), a Telegram contact.
-- "Before / after" texts for the three cases.
-- Dates for the Classic Car Guild row and for the NDA row in "Experience".
+- "What runs today": a flow diagram and a sample chat (drawn, the caption says so), a screen of the public Dobrokar
+  catalogue, the LATWO video about the autonomous media and a screen of the public Automarket Live dashboard. Screens
+  are of public pages only; a third-party badge inside car photos is blurred. No screen of a client's CRM is used.
+- "Talks and publications": the AUTO.RIA webinar and eight links, each with its outlet and year.
+- "Outside work": an 1843 parish register entry from the owner's family archive and his own photo in a classic car.
+- "Before / after" in the cases restates facts already in the case lists. It adds no new numbers.
+
+## Still open
+
+- A personal Telegram contact: the page links the Institute's channel instead.
+- A photo for "Travel".
+- Screens of the CRM itself on a demo stand with synthetic data. The test screens in the CRM repository are QA
+  fixtures and are not fit for a public page.

@@ -9,5 +9,7 @@ export const site = {
     { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/buczacki/' },
     { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/s.buczacki' },
     { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/s.buczacki/' },
+    // The Institute's channel, not a personal account: the label comes from ui.telegram.
+    { id: 'telegram', label: '', href: 'https://t.me/eauto1' },
   ],
 } as const;
